@@ -2,6 +2,7 @@ import { getDraft,saveDraft,resolveSavedDocuments } from '../controllers/applica
 import { submitApplication, currentApplication } from '../controllers/application.controller.js';
 import { authorize } from '../middleware/auth.middleware.js';
 import { Router } from 'express';
+import { publicCatalogue } from '../controllers/membershipCatalogue.controller.js';
 import { sendEnquiry, sendSubjectRequest } from '../controllers/site.controller.js';
 import { supportLimiter } from '../middleware/rateLimit.middleware.js';
 import { publicContact,publicOpenings,receiveGuestBugReport } from '../controllers/siteAdmin.controller.js';
@@ -11,6 +12,7 @@ import{publicPlatformSettings}from'../controllers/platformSettings.controller.js
 
 const router = Router();
 router.get('/platform-settings',publicPlatformSettings);
+router.get('/membership-catalogue',publicCatalogue);
 router.get('/contact-details', publicContact);
 router.get('/openings', publicOpenings);
 router.get('/faqs',publicFaqs);

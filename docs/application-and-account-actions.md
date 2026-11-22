@@ -20,6 +20,10 @@ Lesson acceptance, rejection and cancellation update the affected booking immedi
 
 `my_logout_summary` returns only the caller's completed lessons, hours and counterpart counts, or the staff member's assigned-ticket counts. The logout screen receives this snapshot through navigation state. If the endpoint is unavailable, logout still works and the statistics are omitted. No platform totals are substituted.
 
+## Membership commercial decision (JOH-5)
+
+The [commercial decision record](planning/joh-5-commercial-decisions.md) records owner approval of the initial software prices and commissions, conditional on independently approved admin edits. [Package management](membership-catalogue.md) implements that workflow locally; hosted migration approval is still pending. Software-only membership publication remains gated by the entitlement and billing implementation. Existing funded contracts keep their original versions. Production provider selection, merchant onboarding and verified collection/payout remain separate launch gates.
+
 ## Verification
 
 `supabase/tests/application_identity_and_staff.sql` rolls back its test users and changes. It checks normalised identity uniqueness, same-owner revisions, preserved identity history, reapproval after correction, unauthorised promotion, audited/idempotent promotion, stale versions, personal logout data and deduplicated booking-failure notifications. `supabase/tests/application_review.sql` also checks that independent format rates survive submission and approval. Browser checks use isolated mock HTTP responses and do not send support emails or modify real bookings.

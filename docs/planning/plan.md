@@ -1,6 +1,14 @@
 # Proposal: subscription features, paid lessons and a 30-day trial
 
-Status: planning and Linear backlog creation authorised; implementation and commercial decisions remain pending. No charge, account migration or deployment is authorised by a planning document. The previous messaging/support plan was completed before this proposal replaced it.
+Status: JOH-5 prices and commissions approved conditionally on 21 November 2026. Admin catalogue governance is implemented and the specific Supabase migration was approved, applied and verified. Application deployment remains pending. JOH-6 learning rules and capacities and JOH-7 Featured policy are approved. All three decision gates are complete; dependent enforcement remains build work. No charge, account migration or deployment is authorised by a planning document. The previous messaging/support plan was completed before this proposal replaced it.
+
+## JOH-5 commercial decision record
+
+The [commercial decision record](joh-5-commercial-decisions.md) makes the proposed prices, commission, proration/refund rules and sandbox launch boundary concrete. Owner approval of prices and commission is recorded, conditional on admin change controls. The controls are implemented and verified in Supabase. JOH-5 and JOH-8 are complete; application deployment remains pending.
+
+## JOH-6 and JOH-7 approvals
+
+John Fele approved the explained learning rules and limits on 21 November 2026. The [subject-plan decision contract](joh-6-learning-policy.md) records ownership, readiness, quota lifecycle, downgrade preservation and verification scenarios. Subject plans / Goals are the user-facing names. This decision does not activate quotas, private plans, a trial or guardian access; the linked build tickets remain required. The [Featured policy proposal](joh-7-featured-policy.md) was approved by John Fele on 21 November 2026.
 
 ## Recommended model
 
@@ -8,7 +16,7 @@ Use Free, Pro and Premium names for both students and tutors. Sell software memb
 
 The alternative is retaining combined subscriptions and lesson bundles. That is possible, but variable tutor/mode prices require funded allowances, top-ups and tighter margin controls. The separate model gives the clearest feature-only trial and is recommended.
 
-All prices and limits below are hypotheses for approval, not proven willingness to pay. Billing is every 30 days, matching the existing app, rather than ambiguously described as a calendar month. Validate processing/payout costs, refunds, operating costs and applicable taxes before approving production prices. Defer annual billing.
+Initial prices and commissions below have conditional owner approval; willingness to pay remains unverified. JOH-6 subject-plan permissions and learner-wide capacities (1/5/15 plans and 3/20/60 goals) are approved. Their server enforcement remains dependent build work. Billing is every 30 days, matching the existing app, rather than ambiguously described as a calendar month. Validate processing/payout costs, refunds, operating costs and applicable taxes before approving production prices. Defer annual billing.
 
 ## Findings in the app
 
@@ -118,7 +126,7 @@ Future parent/company plans should scope entitlements to an account/organisation
 
 ## Linear delivery tracking — single task source
 
-[Project](https://linear.app/leantechlab/project/aerogen-tutoring-memberships-learning-and-tutor-trust-942fb6f0bb80) · [Editable specification](https://linear.app/leantechlab/document/aerogen-membership-featured-and-learning-delivery-specification-b105b7d10644)
+[Project](https://linear.app/johns-work/project/aerogen-tutoring-memberships-learning-and-tutor-trust-a00fca4c90e7) · [Editable specification](https://linear.app/johns-work/document/aerogen-membership-featured-and-learning-delivery-specification-200ef7f99cf6)
 
 The 39 Linear issues below replace the former 18-item local task breakdown. Acceptance criteria, verification and blocking relations live in each issue. All build work is Backlog pending the decision gates; only the three product decisions are assigned to the verified project owner. Engineering ownership and cycle capacity must be confirmed before moving implementation to Todo. No calendar dates are set.
 
@@ -136,63 +144,63 @@ These are rough engineering/review effort ranges, not deadlines or elapsed deliv
 
 ### 0. Decision and access readiness
 
-- [ONE-86](https://linear.app/leantechlab/issue/ONE-86/approve-membership-pricing-commissions-and-payment-launch-scope) — Approve membership pricing, commissions and payment launch scope. Estimate: 0.5–1 day.
-- [ONE-87](https://linear.app/leantechlab/issue/ONE-87/approve-learning-readiness-personal-plan-permissions-and-quota) — Approve learning readiness, personal-plan permissions and quota lifecycle. Estimate: 0.5–1 day.
-- [ONE-88](https://linear.app/leantechlab/issue/ONE-88/approve-featured-selection-rubric-expiry-fairness-and-public-meaning) — Approve Featured selection rubric, expiry, fairness and public meaning. Estimate: 0.5–1 day.
+- [JOH-5](https://linear.app/johns-work/issue/JOH-5/approve-membership-pricing-commissions-and-payment-launch-scope) — Approve membership pricing, commissions and payment launch scope. Estimate: 0.5–1 day.
+- [JOH-6](https://linear.app/johns-work/issue/JOH-6/approve-learning-readiness-personal-plan-permissions-and-quota) — Approve learning readiness, personal-plan permissions and quota lifecycle. Estimate: 0.5–1 day.
+- [JOH-7](https://linear.app/johns-work/issue/JOH-7/approve-featured-selection-rubric-expiry-fairness-and-public-meaning) — Approve Featured selection rubric, expiry, fairness and public meaning. Estimate: 0.5–1 day.
 
 ### 1. Membership and financial foundation
 
-- [ONE-89](https://linear.app/leantechlab/issue/ONE-89/publish-one-versioned-membership-and-benefit-catalogue) — Publish one versioned membership and benefit catalogue. Estimate: 1–2 days.
-- [ONE-90](https://linear.app/leantechlab/issue/ONE-90/enforce-owner-scoped-feature-entitlements-in-api-and-supabase) — Enforce owner-scoped feature entitlements in API and Supabase. Estimate: 2–3 days.
-- [ONE-91](https://linear.app/leantechlab/issue/ONE-91/make-learner-quota-activation-and-downgrade-archiving-atomic) — Make learner quota activation and downgrade archiving atomic. Estimate: 1.5–2.5 days.
-- [ONE-92](https://linear.app/leantechlab/issue/ONE-92/deliver-a-30-day-software-only-premium-trial-with-exact-expiry) — Deliver a 30-day software-only Premium trial with exact expiry. Estimate: 2–3 days.
-- [ONE-93](https://linear.app/leantechlab/issue/ONE-93/implement-verified-upgrade-renewal-downgrade-and-cancellation) — Implement verified upgrade, renewal, downgrade and cancellation transitions. Estimate: 2–3 days.
-- [ONE-94](https://linear.app/leantechlab/issue/ONE-94/separate-sandbox-payment-simulation-from-verified-production-payments) — Separate sandbox payment simulation from verified production payments. Estimate: 2–4 days plus provider lead time.
-- [ONE-95](https://linear.app/leantechlab/issue/ONE-95/decouple-lesson-quotes-reservations-and-reversals-from-feature) — Decouple lesson quotes, reservations and reversals from feature membership. Estimate: 2–3 days.
+- [JOH-8](https://linear.app/johns-work/issue/JOH-8/publish-one-versioned-membership-and-benefit-catalogue) — Publish one versioned membership and benefit catalogue. Estimate: 1–2 days.
+- [JOH-9](https://linear.app/johns-work/issue/JOH-9/enforce-owner-scoped-feature-entitlements-in-api-and-supabase) — Enforce owner-scoped feature entitlements in API and Supabase. Estimate: 2–3 days.
+- [JOH-10](https://linear.app/johns-work/issue/JOH-10/make-learner-quota-activation-and-downgrade-archiving-atomic) — Make learner quota activation and downgrade archiving atomic. Estimate: 1.5–2.5 days.
+- [JOH-11](https://linear.app/johns-work/issue/JOH-11/deliver-a-30-day-software-only-premium-trial-with-exact-expiry) — Deliver a 30-day software-only Premium trial with exact expiry. Estimate: 2–3 days.
+- [JOH-12](https://linear.app/johns-work/issue/JOH-12/implement-verified-upgrade-renewal-downgrade-and-cancellation) — Implement verified upgrade, renewal, downgrade and cancellation transitions. Estimate: 2–3 days.
+- [JOH-13](https://linear.app/johns-work/issue/JOH-13/separate-sandbox-payment-simulation-from-verified-production-payments) — Separate sandbox payment simulation from verified production payments. Estimate: 2–4 days plus provider lead time.
+- [JOH-14](https://linear.app/johns-work/issue/JOH-14/decouple-lesson-quotes-reservations-and-reversals-from-feature) — Decouple lesson quotes, reservations and reversals from feature membership. Estimate: 2–3 days.
 
 ### 2. My Learning core and trustworthy progress
 
-- [ONE-96](https://linear.app/leantechlab/issue/ONE-96/provide-resumable-guardian-authorisation-without-a-full-parent) — Provide resumable guardian authorisation without a full parent dashboard. Estimate: 2–4 days.
-- [ONE-97](https://linear.app/leantechlab/issue/ONE-97/let-eligible-learners-start-private-personal-plans-before-booking) — Let eligible learners start private personal plans before booking tuition. Estimate: 2–3 days.
-- [ONE-98](https://linear.app/leantechlab/issue/ONE-98/organise-my-learning-around-today-plans-and-progressive-detail) — Organise My Learning around Today, plans and progressive detail. Estimate: 2–3 days.
-- [ONE-99](https://linear.app/leantechlab/issue/ONE-99/link-personal-plans-to-approved-tutors-with-scoped-learner-consent) — Link personal plans to approved tutors with scoped learner consent. Estimate: 1.5–2.5 days.
-- [ONE-100](https://linear.app/leantechlab/issue/ONE-100/unify-progress-calculations-and-separate-score-skill-and-habit) — Unify progress calculations and separate score, skill and habit evidence. Estimate: 2–3 days.
-- [ONE-101](https://linear.app/leantechlab/issue/ONE-101/connect-dashboard-learning-summaries-to-the-canonical-plan-data) — Connect dashboard learning summaries to the canonical plan data. Estimate: 1–2 days.
-- [ONE-102](https://linear.app/leantechlab/issue/ONE-102/make-learning-tutorials-tier-aware-action-based-and-resumable-across) — Make learning tutorials tier-aware, action-based and resumable across devices. Estimate: 1.5–2.5 days.
+- [JOH-15](https://linear.app/johns-work/issue/JOH-15/provide-resumable-guardian-authorisation-without-a-full-parent) — Provide resumable guardian authorisation without a full parent dashboard. Estimate: 2–4 days.
+- [JOH-16](https://linear.app/johns-work/issue/JOH-16/let-eligible-learners-start-private-personal-plans-before-booking) — Let eligible learners start private personal plans before booking tuition. Estimate: 2–3 days.
+- [JOH-17](https://linear.app/johns-work/issue/JOH-17/organise-my-learning-around-today-plans-and-progressive-detail) — Organise My Learning around Today, plans and progressive detail. Estimate: 2–3 days.
+- [JOH-18](https://linear.app/johns-work/issue/JOH-18/link-personal-plans-to-approved-tutors-with-scoped-learner-consent) — Link personal plans to approved tutors with scoped learner consent. Estimate: 1.5–2.5 days.
+- [JOH-19](https://linear.app/johns-work/issue/JOH-19/unify-progress-calculations-and-separate-score-skill-and-habit) — Unify progress calculations and separate score, skill and habit evidence. Estimate: 2–3 days.
+- [JOH-20](https://linear.app/johns-work/issue/JOH-20/connect-dashboard-learning-summaries-to-the-canonical-plan-data) — Connect dashboard learning summaries to the canonical plan data. Estimate: 1–2 days.
+- [JOH-21](https://linear.app/johns-work/issue/JOH-21/make-learning-tutorials-tier-aware-action-based-and-resumable-across) — Make learning tutorials tier-aware, action-based and resumable across devices. Estimate: 1.5–2.5 days.
 
 ### 3. Paid planning, resources and reports
 
-- [ONE-103](https://linear.app/leantechlab/issue/ONE-103/add-a-pro-personal-study-checklist-linked-to-existing-goals) — Add a Pro personal study checklist linked to existing goals. Estimate: 1.5–2.5 days.
-- [ONE-104](https://linear.app/leantechlab/issue/ONE-104/add-a-premium-exam-and-topic-planner-with-controlled-reminders) — Add a Premium exam and topic planner with controlled reminders. Estimate: 2–3 days.
-- [ONE-105](https://linear.app/leantechlab/issue/ONE-105/provide-tutor-templates-with-pro-and-premium-storage-limits) — Provide tutor templates with Pro and Premium storage limits. Estimate: 1.5–2.5 days.
-- [ONE-106](https://linear.app/leantechlab/issue/ONE-106/allow-premium-bulk-preparation-as-reviewable-learner-specific) — Allow Premium bulk preparation as reviewable learner-specific proposals. Estimate: 1.5–2.5 days.
-- [ONE-107](https://linear.app/leantechlab/issue/ONE-107/enforce-minimum-tier-access-for-resource-bodies-courses-and-downloads) — Enforce minimum-tier access for resource bodies, courses and downloads. Estimate: 1.5–2.5 days.
-- [ONE-108](https://linear.app/leantechlab/issue/ONE-108/let-admins-curate-resource-tiers-and-keep-goal-guidance-connected) — Let admins curate resource tiers and keep goal guidance connected. Estimate: 1.5–2.5 days.
-- [ONE-109](https://linear.app/leantechlab/issue/ONE-109/generate-genuine-period-specific-learning-and-performance-pdfs) — Generate genuine period-specific learning and performance PDFs. Estimate: 2–3 days.
-- [ONE-110](https://linear.app/leantechlab/issue/ONE-110/schedule-premium-summaries-and-deliver-private-report-links-safely) — Schedule Premium summaries and deliver private report links safely. Estimate: 2–3 days.
-- [ONE-111](https://linear.app/leantechlab/issue/ONE-111/deliver-pro-subject-analysis-and-premium-contextual-comparisons) — Deliver Pro subject analysis and Premium contextual comparisons. Estimate: 2–3 days.
+- [JOH-22](https://linear.app/johns-work/issue/JOH-22/add-a-pro-personal-study-checklist-linked-to-existing-goals) — Add a Pro personal study checklist linked to existing goals. Estimate: 1.5–2.5 days.
+- [JOH-23](https://linear.app/johns-work/issue/JOH-23/add-a-premium-exam-and-topic-planner-with-controlled-reminders) — Add a Premium exam and topic planner with controlled reminders. Estimate: 2–3 days.
+- [JOH-24](https://linear.app/johns-work/issue/JOH-24/provide-tutor-templates-with-pro-and-premium-storage-limits) — Provide tutor templates with Pro and Premium storage limits. Estimate: 1.5–2.5 days.
+- [JOH-25](https://linear.app/johns-work/issue/JOH-25/allow-premium-bulk-preparation-as-reviewable-learner-specific) — Allow Premium bulk preparation as reviewable learner-specific proposals. Estimate: 1.5–2.5 days.
+- [JOH-26](https://linear.app/johns-work/issue/JOH-26/enforce-minimum-tier-access-for-resource-bodies-courses-and-downloads) — Enforce minimum-tier access for resource bodies, courses and downloads. Estimate: 1.5–2.5 days.
+- [JOH-27](https://linear.app/johns-work/issue/JOH-27/let-admins-curate-resource-tiers-and-keep-goal-guidance-connected) — Let admins curate resource tiers and keep goal guidance connected. Estimate: 1.5–2.5 days.
+- [JOH-28](https://linear.app/johns-work/issue/JOH-28/generate-genuine-period-specific-learning-and-performance-pdfs) — Generate genuine period-specific learning and performance PDFs. Estimate: 2–3 days.
+- [JOH-29](https://linear.app/johns-work/issue/JOH-29/schedule-premium-summaries-and-deliver-private-report-links-safely) — Schedule Premium summaries and deliver private report links safely. Estimate: 2–3 days.
+- [JOH-30](https://linear.app/johns-work/issue/JOH-30/deliver-pro-subject-analysis-and-premium-contextual-comparisons) — Deliver Pro subject analysis and Premium contextual comparisons. Estimate: 2–3 days.
 
 ### 4. Featured tutor selection and discovery
 
-- [ONE-112](https://linear.app/leantechlab/issue/ONE-112/implement-audited-featured-selection-eligibility-duration-and-expiry) — Implement audited Featured selection eligibility, duration and expiry. Estimate: 1.5–2.5 days.
-- [ONE-113](https://linear.app/leantechlab/issue/ONE-113/replace-the-featured-toggle-with-an-admin-editorial-review-workflow) — Replace the Featured toggle with an admin editorial review workflow. Estimate: 1.5–2.5 days.
-- [ONE-114](https://linear.app/leantechlab/issue/ONE-114/let-tutors-request-featured-consideration-and-see-eligibility-feedback) — Let tutors request Featured consideration and see eligibility feedback. Estimate: 1–2 days.
-- [ONE-115](https://linear.app/leantechlab/issue/ONE-115/apply-active-featured-selections-consistently-to-nearby-discovery-and) — Apply active Featured selections consistently to nearby discovery and badges. Estimate: 1.5–2.5 days.
+- [JOH-31](https://linear.app/johns-work/issue/JOH-31/implement-audited-featured-selection-eligibility-duration-and-expiry) — Implement audited Featured selection eligibility, duration and expiry. Estimate: 1.5–2.5 days.
+- [JOH-32](https://linear.app/johns-work/issue/JOH-32/replace-the-featured-toggle-with-an-admin-editorial-review-workflow) — Replace the Featured toggle with an admin editorial review workflow. Estimate: 1.5–2.5 days.
+- [JOH-33](https://linear.app/johns-work/issue/JOH-33/let-tutors-request-featured-consideration-and-see-eligibility-feedback) — Let tutors request Featured consideration and see eligibility feedback. Estimate: 1–2 days.
+- [JOH-34](https://linear.app/johns-work/issue/JOH-34/apply-active-featured-selections-consistently-to-nearby-discovery-and) — Apply active Featured selections consistently to nearby discovery and badges. Estimate: 1.5–2.5 days.
 
 ### 5. App-wide plan experience and commercial clarity
 
-- [ONE-116](https://linear.app/leantechlab/issue/ONE-116/show-consistent-plan-trial-quota-and-downgrade-state-across-dashboards) — Show consistent plan, trial, quota and downgrade state across dashboards. Estimate: 1.5–2.5 days.
-- [ONE-117](https://linear.app/leantechlab/issue/ONE-117/gate-recurrence-by-initiator-plan-while-preserving-accepted-bookings) — Gate recurrence by initiator plan while preserving accepted bookings. Estimate: 1–2 days.
-- [ONE-118](https://linear.app/leantechlab/issue/ONE-118/make-public-pricing-dashboard-pricing-and-checkout-explain-the-same) — Make public pricing, dashboard pricing and checkout explain the same product. Estimate: 1.5–2.5 days.
-- [ONE-119](https://linear.app/leantechlab/issue/ONE-119/show-real-commission-economics-without-paywalling-income-records) — Show real commission economics without paywalling income records. Estimate: 1–2 days.
-- [ONE-120](https://linear.app/leantechlab/issue/ONE-120/optional-sell-tutor-specific-foureight-lesson-packs-after-funding) — Optional: sell tutor-specific four/eight lesson packs after funding approval (optional; not a base-launch blocker). Estimate: 2–4 days.
+- [JOH-35](https://linear.app/johns-work/issue/JOH-35/show-consistent-plan-trial-quota-and-downgrade-state-across-dashboards) — Show consistent plan, trial, quota and downgrade state across dashboards. Estimate: 1.5–2.5 days.
+- [JOH-36](https://linear.app/johns-work/issue/JOH-36/gate-recurrence-by-initiator-plan-while-preserving-accepted-bookings) — Gate recurrence by initiator plan while preserving accepted bookings. Estimate: 1–2 days.
+- [JOH-37](https://linear.app/johns-work/issue/JOH-37/make-public-pricing-dashboard-pricing-and-checkout-explain-the-same) — Make public pricing, dashboard pricing and checkout explain the same product. Estimate: 1.5–2.5 days.
+- [JOH-38](https://linear.app/johns-work/issue/JOH-38/show-real-commission-economics-without-paywalling-income-records) — Show real commission economics without paywalling income records. Estimate: 1–2 days.
+- [JOH-39](https://linear.app/johns-work/issue/JOH-39/optional-sell-tutor-specific-foureight-lesson-packs-after-funding) — Optional: sell tutor-specific four/eight lesson packs after funding approval (optional; not a base-launch blocker). Estimate: 2–4 days.
 
 ### 6. Migration, validation and release readiness
 
-- [ONE-121](https://linear.app/leantechlab/issue/ONE-121/migrate-legacy-contracts-credits-and-featured-flags-without-inventing) — Migrate legacy contracts, credits and Featured flags without inventing value. Estimate: 1.5–2.5 days.
-- [ONE-122](https://linear.app/leantechlab/issue/ONE-122/verify-the-full-plan-consent-payment-and-direct-rpc-access-matrix) — Verify the full plan, consent, payment and direct-RPC access matrix. Estimate: 2–3 days.
-- [ONE-123](https://linear.app/leantechlab/issue/ONE-123/instrument-expiry-report-jobs-and-discovery-performance-without) — Instrument expiry, report jobs and discovery performance without leaking learner data. Estimate: 1–2 days.
-- [ONE-124](https://linear.app/leantechlab/issue/ONE-124/run-usability-pilots-and-owner-controlled-staged-release-with-rollback) — Run usability pilots and owner-controlled staged release with rollback. Estimate: 2–3 days plus participant availability.
+- [JOH-40](https://linear.app/johns-work/issue/JOH-40/migrate-legacy-contracts-credits-and-featured-flags-without-inventing) — Migrate legacy contracts, credits and Featured flags without inventing value. Estimate: 1.5–2.5 days.
+- [JOH-41](https://linear.app/johns-work/issue/JOH-41/verify-the-full-plan-consent-payment-and-direct-rpc-access-matrix) — Verify the full plan, consent, payment and direct-RPC access matrix. Estimate: 2–3 days.
+- [JOH-42](https://linear.app/johns-work/issue/JOH-42/instrument-expiry-report-jobs-and-discovery-performance-without) — Instrument expiry, report jobs and discovery performance without leaking learner data. Estimate: 1–2 days.
+- [JOH-43](https://linear.app/johns-work/issue/JOH-43/run-usability-pilots-and-owner-controlled-staged-release-with-rollback) — Run usability pilots and owner-controlled staged release with rollback. Estimate: 2–3 days plus participant availability.
 
 
 ## Assumptions and decisions
@@ -276,7 +284,7 @@ Reports include owner/authorised audience, period, generated-at timestamp, data-
 - Forged API calls, guessed private IDs, stale caches, delayed jobs/webhooks and payment-success booleans cannot grant paid access or funding.
 
 ### Delivery management in Linear
-Project uses the existing Onedev team, seven milestones, explicit blocking relations, high/normal priorities and effort ranges in issue descriptions. Do not guess point estimates, calendar dates or engineer assignments. Commercial/readiness/policy approval is the first gate; all build work stays Backlog until approved. Estimated phases are engineering effort ranges, not promised deadlines, and exclude external gateway/consent policy turnaround.
+Project uses the John's work (JOH) team, seven milestones, explicit blocking relations, high/normal priorities and effort ranges in issue descriptions. Do not guess point estimates, calendar dates or engineer assignments. Commercial/readiness/policy approval is the first gate; all build work stays Backlog until approved. Estimated phases are engineering effort ranges, not promised deadlines, and exclude external gateway/consent policy turnaround.
 
 Existing statuses remain Backlog -> Todo -> In Progress -> Done. A blocked relation identifies prerequisites; do not change global workspace workflows. Use one active build item per developer, finish a working vertical slice before starting another, review blockers twice weekly and milestone evidence weekly. Re-estimate after the first representative learning/billing slice. Do not mark Done from implementation alone: focused unit/SQL/direct-RPC checks, required browser/mobile checks, reviewed PR and evidence links must satisfy acceptance criteria.
 
@@ -289,7 +297,15 @@ Sources informing the design:
 
 ## Additional audit clarifications
 
-- ONE-87: Quota decision detail: proposed default is that active and paused/in-progress records consume capacity; completed/archived records release it. Pending proposals are bounded separately and activation is atomic. Final wording and limits require this decision. Preserve curriculum, grade/year, institution/module and assessment-scope history across profile changes.
-- ONE-97: Personal-plan scope detail: the learner can self-close/archive personal goals, but these remain self-reported, never tutor-verified achievements. A self-recorded chart must be usable without a tutor and clearly labelled. Save structured subject/curriculum/grade/year or tertiary-module context and snapshots; changing the profile must not rewrite historic evidence.
-- ONE-100: Calculation boundary detail: personal self-recorded series and tutor-reviewed comparable series remain distinct. Preserve academic-context/version snapshots across curriculum, grade or module changes. Baseline already meeting target, negative progress, different maximum marks and multiple qualifying checks require explicit fixtures; an apparently full progress bar does not itself confirm achievement.
-- ONE-112: Training evidence detail: imported or client-claimed course completion alone cannot satisfy Featured eligibility. Use the approved server-validated content-version completion rules and audited review evidence.
+- JOH-6: Quota decision detail: proposed default is that active and paused/in-progress records consume capacity; completed/archived records release it. Pending proposals are bounded separately and activation is atomic. Final wording and limits require this decision. Preserve curriculum, grade/year, institution/module and assessment-scope history across profile changes.
+- JOH-16: Personal-plan scope detail: the learner can self-close/archive personal goals, but these remain self-reported, never tutor-verified achievements. A self-recorded chart must be usable without a tutor and clearly labelled. Save structured subject/curriculum/grade/year or tertiary-module context and snapshots; changing the profile must not rewrite historic evidence.
+- JOH-19: Calculation boundary detail: personal self-recorded series and tutor-reviewed comparable series remain distinct. Preserve academic-context/version snapshots across curriculum, grade or module changes. Baseline already meeting target, negative progress, different maximum marks and multiple qualifying checks require explicit fixtures; an apparently full progress bar does not itself confirm achievement.
+- JOH-31: Training evidence detail: imported or client-claimed course completion alone cannot satisfy Featured eligibility. Use the approved server-validated content-version completion rules and audited review evidence.
+
+## Approved package visibility — 22 November 2026
+
+Public Pricing, student/tutor Pricing and admin Packages & pricing show the approved model as Coming soon, separately from current checkout offers. Prices come from the immutable approval snapshot; plan/goal limits and trial/Featured policy are explanatory and do not grant access. The preview migration is applied. Frontend/backend deployment and dependent enforcement tickets remain required.
+
+## Simulated package activation — 22 November 2026
+
+The owner requested activation in simulated subscriptions. Free / Pro / Premium replace the preview/legacy offer cards, using the original public-site styling and dashboard styling respectively. The applied 20261122044148 migration publishes versioned software offers, retains paid contracts and existing credits, records owner authorisation without fake reviewer votes, and preserves independent future admin approvals. All charging remains simulated. UI review/payment/receipt flows were exercised with actual SQL in disposable Postgres. Feature enforcement, trials and the rest of the dependent build work remain open; this supersedes the Coming soon display-only approach above.

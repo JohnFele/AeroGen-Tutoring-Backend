@@ -1,6 +1,7 @@
 import { listApplications, reviewApplication, applicationDocument } from '../controllers/application.controller.js';
 import { listStudents, studentDetails, editStudent } from '../controllers/studentAdmin.controller.js';
 import { Router } from 'express';
+import { listCatalogues, saveCatalogue, reviewCatalogue } from '../controllers/membershipCatalogue.controller.js';
 import { authorize,authorizeRole } from '../middleware/auth.middleware.js';
 import { adminData,listAdminTutors,editAdminTutor,tutorAudit } from '../controllers/tutorAdmin.controller.js';
 import { adminContact,saveContact,listOpenings,saveOpening,deleteOpening,listEnquiries,enquiryDetails,updateEnquiry,replyToEnquiry,triageEnquiry } from '../controllers/siteAdmin.controller.js';
@@ -17,6 +18,10 @@ import { promoteAdmin,staffList } from '../controllers/staffActions.controller.j
 router.use(authorize,authorizeRole(['admin','superUser']));
 router.use((req,res,next)=>{res.set('Cache-Control','no-store');next();});
 router.get('/data',adminData);
+router.get('/membership-catalogues',listCatalogues);
+router.post('/membership-catalogues',saveCatalogue);
+router.put('/membership-catalogues/:id',saveCatalogue);
+router.post('/membership-catalogues/:id/review',reviewCatalogue);
 router.post('/users/:id/promote-admin',promoteAdmin);
 router.get('/staff',staffList);
 router.get('/safety-cases',listSafetyCases);
