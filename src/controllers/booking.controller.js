@@ -1,5 +1,6 @@
 import { createPublicSupabaseClient } from '../config/supabase.js';
 import { isBookingSchemaUnavailable } from '../utils/bookingSchema.js';
+import { sendEntitlementError } from '../utils/entitlementErrors.js';
 import { applySupportSearch, parseSupportSearch } from '../utils/supportSearch.js';
 import { parseQueuePage } from '../utils/queuePagination.js';
 
@@ -9,6 +10,7 @@ const categories = ['safety', 'conduct', 'lesson_quality', 'other', 'attendance'
 const bad = (res, message) => res.status(400).json({ message });
 
 function fail(error, res, next) {
+  if(sendEntitlementError(error,res))return;
   if (isBookingSchemaUnavailable(error)) {
     return res.status(503).json({
       code: 'BOOKING_SCHEMA_UNAVAILABLE',
@@ -135,7 +137,7 @@ export function recurringBookingOptions(req,res,next){
 export function respondToBooking(req, res, next) {
   const { action } = req.body || {};
   if (!uuid.test(req.params.id) || !['accept', 'decline', 'cancel', 'complete'].includes(action)) return bad(res, 'Choose a booking action.');
-  return rpc(req.supabase, 'respond_to_tutoring_booking', { _booking: req.params.id, _action: action }, res, next, status => ({ status }));
+  return rpc(req.supabase, 'respond_to_lesson_booking', { _booking: req.params.id, _action: action }, res, next, data => data);
 }
 
 export function reportBooking(req, res, next) {

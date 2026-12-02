@@ -1,4 +1,6 @@
 import express from 'express';
+import {publicDeploymentEnvironment} from './controllers/deploymentEnvironment.controller.js';
+import { sendEntitlementError } from './utils/entitlementErrors.js';
 import helmet from 'helmet';
 import cors from 'cors';
 import routes from './routes/router.js';
@@ -25,11 +27,13 @@ app.post(['/api/v1/site/bug-reports', '/api/v1/workspace/bug-reports'], express.
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: false }));
 
+app.get('/api/v1/runtime-environment',publicDeploymentEnvironment);
 app.use('/api/v1',platformGate);
 app.get('/api/v1/health',(req,res)=>res.json({status:'ok'}));
 app.use('/api/v1/', routes);
 
 app.use((err, req, res, next) => {
+  if(sendEntitlementError(err,res))return;
   if(err.code==='CORS_FORBIDDEN')return res.status(403).json({code:'CORS_FORBIDDEN',message:'This browser origin is not permitted.'});
   if(err.code==='PT503')return res.status(503).json({code:'MAINTENANCE_MODE',message:'AeroGen Tutoring is temporarily undergoing maintenance.'});
   if(err.code==='PT403')return res.status(403).json({code:'APPLICATIONS_PAUSED',message:'New tutor applications are temporarily paused.'});

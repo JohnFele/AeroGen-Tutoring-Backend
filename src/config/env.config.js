@@ -10,6 +10,7 @@ dotenv.config({ path: path.join(__dirname, '../../.env') });
 export const ENV = {
   PORT: process.env.PORT || 4000,
   NODE_ENV: process.env.NODE_ENV || 'development',
+  APP_ENVIRONMENT: process.env.APP_ENVIRONMENT || '',
   FRONTEND_ORIGINS_DEV: process.env.FRONTEND_ORIGINS_DEV || 'http://localhost:5173',
   FRONTEND_ORIGINS_PROD: process.env.FRONTEND_ORIGINS_PROD || '',
   SUPABASE_URL: process.env.SUPABASE_URL || '',

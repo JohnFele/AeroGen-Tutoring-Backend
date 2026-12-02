@@ -4,9 +4,12 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { createClient } from '@supabase/supabase-js'
 import { ENV } from '../src/config/env.config.js'
+import {verifyConfiguredEnvironment} from '../src/controllers/deploymentEnvironment.controller.js'
 import app from '../src/app.js'
 import { fileURLToPath } from 'node:url'
 
+const environment=await verifyConfiguredEnvironment()
+assert.equal(environment.dataEnvironment,'sandbox','Demo verification cannot run against live data')
 const local = fileURLToPath(new URL('../.local/', import.meta.url))
 const credentials = JSON.parse(fs.readFileSync(`${local}demo-accounts.json`, 'utf8'))
 const fixture = JSON.parse(fs.readFileSync(`${local}demo-fixture.json`, 'utf8'))

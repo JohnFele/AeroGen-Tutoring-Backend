@@ -15,7 +15,12 @@ create table public.bookings(id uuid primary key,student_id uuid,tutor_id uuid,s
 create table public.subjects(id uuid primary key,name text);
 create table public.payments(id uuid primary key,booking_id uuid,payer_id uuid,payee_id uuid,amount numeric,platform_fee numeric,status text,provider text,provider_reference text,paid_at timestamptz);
 create table private.lesson_funds(booking_id uuid,payment_id uuid,source text,credit_period timestamptz,state text,top_up_cents integer default 0);
-create function private.billing_account() returns uuid language sql stable as $$select auth.uid()$$;
+create function private.billing_account() returns uuid language plpgsql stable set search_path='' as $$
+declare actor uuid:=auth.uid();begin
+ if actor is null or not exists(select 1 from public.profiles where id=actor and role in ('student','tutor')) then
+  raise exception 'Use your own student or tutor account for billing.' using errcode='42501';end if;
+ return actor;
+end$$;
 create function private.billing_lock(uuid) returns void language sql as $$select pg_advisory_xact_lock(839)$$;
 create function private.assert_platform_available() returns void language plpgsql as $$begin end$$;
 create function private.bump_workspace(uuid) returns void language plpgsql as $$begin end$$;
@@ -29,4 +34,4 @@ begin insert into private.billing_events(owner,request_id,kind,target,amount_cen
 create function private.lesson_credit_balance(uuid) returns jsonb language sql as $$select '{"available":0}'::jsonb$$;
 create function private.lesson_credit_allowance_cents() returns integer language sql as $$select 23000$$;
 create function private.tutor_billing_performance(uuid) returns jsonb language sql as $$select '{}'::jsonb$$;
-create function private.payout_balance(uuid) returns integer language sql as $$select 0$$;
+create function private.payout_balance(uuid) returns bigint language sql as $$select 0::bigint$$;

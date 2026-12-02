@@ -50,6 +50,16 @@ export const billingLimiter = rateLimit({
   message: { message: 'Too many billing attempts. Please try again later.' },
 });
 
+// Status lookups must not consume the allowance for financial requests.
+export const payoutStatusLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 120,
+  keyGenerator: req => req.userId || req.ip,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: 'Too many payout status checks. Your reserved funds are unchanged; please wait before checking again.' },
+});
+
 export const bookingRequestLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 30,

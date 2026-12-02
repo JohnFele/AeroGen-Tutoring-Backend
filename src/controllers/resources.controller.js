@@ -1,4 +1,5 @@
 import { isBookingSchemaUnavailable } from '../utils/bookingSchema.js';
+import { sendEntitlementError } from '../utils/entitlementErrors.js';
 
 const itemId=value=>typeof value==='string'&&/^[a-z0-9][a-z0-9-]{2,79}$/.test(value);
 const version=value=>Number.isSafeInteger(value)&&value>0;
@@ -6,6 +7,7 @@ async function invoke(req,res,next,name,args){
   try{
     const{data,error}=await req.supabase.rpc(name,args).abortSignal(AbortSignal.timeout(15000));
     if(error){
+      if(sendEntitlementError(error,res))return;
       if(isBookingSchemaUnavailable(error))return res.status(503).json({message:'The resource library is waiting for its database migration.'});
       const status={'42501':403,'22023':400,PT404:404,PT409:409}[error.code];
       return status?res.status(status).json({message:error.message}):next(error);

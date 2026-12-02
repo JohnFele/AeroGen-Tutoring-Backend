@@ -22,34 +22,32 @@ function route(name, validate, format = data => data) {
   };
 }
 
-const simulation = body => uuid(body.requestId) && typeof body.success === 'boolean';
-const paymentArgs = body => ({ _succeeds: body.success, _request: body.requestId });
+// Payment outcomes, provider identities and environments never come from a client.
+const paymentRequest = (body, fields) => uuid(body.requestId) && Object.keys(body).every(key => fields.includes(key));
+const paymentArgs = body => ({ _succeeds: true, _request: body.requestId }); // Legacy RPC argument; ignored by the server adapter.
 const displayTicketReference = ({ case_reference, category_reference, ...ticket }) => ({ ...ticket, reference: case_reference || category_reference || ticket.reference });
 export const billingOverview = route('my_account_billing', () => ({}));
 const statementDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number(value.slice(0,4)) > 0 && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
 export const earningsStatement = route('my_tutor_earnings_statement', (_body, _params, query) =>
   statementDate(query.from) && statementDate(query.to) ? { _from: query.from, _to: query.to } : null);
-export const changePlan = route('change_membership', body => simulation(body) && text(body.plan, 2, 30)
+export const changePlan = route('change_membership', body => paymentRequest(body,['plan','requestId']) && text(body.plan, 2, 30)
   ? { _plan: body.plan, ...paymentArgs(body) } : null);
 const cents = value => Number.isSafeInteger(value) && value >= 0 && value <= 2147483647;
-export const confirmPlan = route('confirm_membership_change', body => {
-  const quote = body.expected;
-  if (!simulation(body) || !text(body.plan, 2, 30) || !quote || !uuid(quote.owner) || !text(quote.plan, 2, 30)
-    || (quote.nextPlan !== null && !text(quote.nextPlan, 2, 30))
-    || (quote.periodEnd !== null && (!text(quote.periodEnd, 10, 40) || !Number.isFinite(Date.parse(quote.periodEnd))))
-    || !cents(quote.dueCents) || !cents(quote.renewalCents)) return null;
-  return {
-    _plan: body.plan, ...paymentArgs(body), _expected_owner: quote.owner, _expected_plan: quote.plan, _expected_next_plan: quote.nextPlan,
-    _expected_period_end: quote.periodEnd, _expected_due_cents: quote.dueCents, _expected_renewal_cents: quote.renewalCents,
-  };
-});
+export const subscriptionQuote = route('quote_my_subscription_change', body => Object.keys(body).every(key=>key==='plan')
+  && (body.plan===undefined||text(body.plan,2,30)) ? {_plan:body.plan??null} : null);
+export const readSubscriptionQuote = route('my_subscription_quote', (_body,params) => uuid(params.id)?{_id:params.id}:null);
+export const confirmPlan = route('confirm_subscription_quote', body => paymentRequest(body,['quoteId','requestId'])&&uuid(body.quoteId)
+  ? {_quote:body.quoteId,_request:body.requestId}:null);
 export const subscriptionReceipt = route('my_subscription_receipt', (_body, params) => uuid(params.id) ? { _receipt: params.id } : null);
-export const renewalSimulation = route('set_mock_renewal_result', body => typeof body.success === 'boolean' ? { _succeeds: body.success } : null, () => ({ saved: true }));
-export const checkoutLesson = route('checkout_booking', (body, params) => uuid(params.id) && simulation(body) && ['checkout','package'].includes(body.source)
-  ? { _booking: params.id, _source: body.source, ...paymentArgs(body) } : null);
-export const tutorPayout = route('request_tutor_payout', body => simulation(body) && Number.isSafeInteger(body.cents) && body.cents >= 10000 && body.cents <= 2147483647
-  ? { _cents: body.cents, ...paymentArgs(body) } : null);
+export const lessonQuote = route('quote_my_lesson_checkout', (body, params) => uuid(params.id)&&Object.keys(body).every(key=>key==='source')&&['checkout','package'].includes(body.source)
+  ? {_booking:params.id,_source:body.source}:null);
+export const checkoutLesson = route('confirm_lesson_checkout', (body, params) => uuid(params.id) && paymentRequest(body,['quoteId','requestId']) && uuid(body.quoteId)
+  ? { _booking: params.id, _quote:body.quoteId, _request:body.requestId } : null);
+export const tutorPayout = route('request_payout', body => paymentRequest(body,['cents','requestId']) && cents(body.cents) && body.cents >= 10000
+  ? { _cents: body.cents, _request: body.requestId } : null);
+export const myPayouts = route('my_payouts', () => ({}));
+export const refreshPayout = route('refresh_payout', (body,params) => uuid(params.id) && Object.keys(body).length===0 ? {_id:params.id} : null);
 export const lessonOutcome = route('confirm_lesson_outcome', (body, params) => uuid(params.id) && typeof body.happened === 'boolean'
   && text(body.reason || '', body.happened ? 0 : 10, 2000)
   ? { _booking: params.id, _happened: body.happened, _reason: body.reason || '' } : null, status => ({ status }));

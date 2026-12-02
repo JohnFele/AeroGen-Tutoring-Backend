@@ -70,6 +70,8 @@ Count goals in active or paused plans only. Archiving/completing a plan makes it
 
 ## Downgrades and trial expiry
 
+Owner policy update, 2 December 2026: JOH-12 will provide a seven-day (168-hour) software-access buffer after a failed paid renewal, measured from the original renewal due time. Keep existing learning limits during this buffer and defer capacity archiving until its deadline if payment is still unpaid. Retries do not extend it. This does not extend trial expiry or voluntary cancellation. The change is approved for JOH-12 implementation; current runtime behaviour is unchanged until that ticket is delivered.
+
 At scheduling time show the effective date, future limits and affected records. Let the learner choose which existing plans and goals remain active. Keep paid access until the contractual paid-through date; on exact trial expiry or effective downgrade apply the lower limits using server time.
 
 Validate the saved keep-list again at transition time. Keep valid explicitly selected records first; fill remaining capacity by most recent substantive server-recorded learning activity, then creation timestamp, then stable ID (descending ties). Reading a plan, page refreshes and background jobs do not refresh its priority. Within retained plans apply the same rule to counting goals. Excess records become read-only archived records with reason, prior state and transition timestamp; never delete them, evidence, paid lessons or financial history. Recompute only when state changes, not on every page visit.
@@ -87,3 +89,5 @@ Do not silently reactivate archived records after upgrading. Offer restore with 
 7. **Changed curriculum/grade/module:** preserve the recorded curriculum, phase/grade/year, institution/module and assessment scope on historical records. Start a new comparable series when scope changes; do not relabel prior marks using the current profile.
 
 Decision walkthroughs above are specification checks, not claims of passing runtime tests. JOH-9/10 must prove the entitlement/transaction and direct-RPC cases; JOH-11 trial timing; JOH-15 guardian verification/revocation; JOH-16 private-plan creation; JOH-18 scoped linking. Their SQL/API/browser evidence is required before the new rules are advertised as active.
+
+JOH-12 delivery, 2 December 2026: the approved 168-hour unpaid-renewal buffer is implemented. Capacity reconciliation preserves paid software limits through its exact deadline. Trial expiry and voluntary cancellation remain excluded. See [subscription lifecycle](../subscription-lifecycle.md).

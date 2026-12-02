@@ -111,7 +111,7 @@ Keep navigation stable, with concise locks/upgrade actions on unavailable tools.
 ## Billing lifecycle and access controls
 
 - Upgrade on verified payment of the prorated difference, preserving renewal date. Halfway from Student Pro R79 to Premium R149 costs R35 for the remaining half-cycle. Compute integer cents and idempotent operations on the server.
-- Downgrade/cancel at paid-through date. Failed renewal falls back to Free after paid time expires; restoring paid access requires payment. No unannounced access grace period.
+- Downgrade/cancel at paid-through date. Owner update, 2 December 2026: failed renewals retain current software features and learning limits for seven days (168 hours) from the original renewal due time. The renewal remains unpaid. Verified payment recovery continues the subscription; otherwise access returns to Free at the exact grace deadline and capacity is reconciled. Retries and delayed workers cannot extend the deadline. No free lessons, credits or cash are created. This does not extend trials or voluntary cancellations. Implemented by JOH-12; see [subscription lifecycle](../subscription-lifecycle.md) for the applied migration, rollout and verification.
 - Subscription loss never deletes purchased lessons, stops booking obligations or restricts safety/refunds/privacy/basic personal records.
 - Premium non-safety support priority follows severity; urgent safety receives the same escalation for everyone. Bugs have no guaranteed repair deadline.
 - Version catalogue contracts and retain historical prices/IDs. No silent repricing or removal of paid existing terms.

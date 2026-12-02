@@ -1,10 +1,11 @@
 import { isBookingSchemaUnavailable } from '../utils/bookingSchema.js';
+import { sendEntitlementError } from '../utils/entitlementErrors.js';
 
 const uuid = value => typeof value === 'string' && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
 const actions = new Set([
   'enable','startPlan','approveAccess','declineAccess','revokeAccess','saveGoal','approveGoal','confirmGoal',
   'goalStatus','scheduleReview','assessment','verifyAssessment','correctAssessment','submitEvidence',
-  'checkIn','reviewEvidence','addActivity','toggleActivity','feedback','reflection',
+  'checkIn','reviewEvidence','addActivity','toggleActivity','feedback','reflection','planStatus','restoreGoals',
 ]);
 const invalid = res => res.status(400).json({ message: 'Check the learning form and try again.' });
 
@@ -12,6 +13,7 @@ async function rpc(req, res, next, name, args) {
   try {
     const { data, error } = await req.supabase.rpc(name, args).abortSignal(AbortSignal.timeout(15000));
     if (error) {
+      if(sendEntitlementError(error,res))return;
       if (isBookingSchemaUnavailable(error)) return res.status(503).json({ message: 'Learning progress is temporarily unavailable.' });
       const status = { '42501':403, '22023':400, PT404:404, PT409:409, PT429:429, PT503:503 }[error.code];
       return status ? res.status(status).json({ message: error.message }) : next(error);
@@ -55,6 +57,20 @@ export function learningHistory(req,res,next) {
   const page = Number(req.query.page ?? 1);
   if (!uuid(req.params.plan) || !Number.isInteger(page) || page < 1 || page > 10000) return invalid(res);
   return rpc(req,res,next,'my_learning_history',{ _plan:req.params.plan,_page:page });
+}
+
+export function learningRetention(req,res,next){
+ const target=req.method==='GET'?req.query.targetPlanId:req.body?.targetPlanId;
+ if(target!==undefined&&(typeof target!=='string'||target.length<1||target.length>120))return invalid(res);
+ if(req.method==='GET'){
+  if(Object.keys(req.query).some(key=>key!=='targetPlanId'))return invalid(res);
+  return rpc(req,res,next,'my_learning_retention',{_target:target||null});
+ }
+ const{planIds,goalIds,version}=req.body||{};
+ if(!Array.isArray(planIds)||planIds.length>15||!planIds.every(uuid)||new Set(planIds).size!==planIds.length
+  ||!Array.isArray(goalIds)||goalIds.length>60||!goalIds.every(uuid)||new Set(goalIds).size!==goalIds.length
+  ||!Number.isInteger(version)||version<0||Object.keys(req.body).some(key=>!['targetPlanId','planIds','goalIds','version'].includes(key)))return invalid(res);
+ return rpc(req,res,next,'save_my_learning_retention',{_target:target||null,_plans:planIds,_goals:goalIds,_version:version});
 }
 
 export function learningClearance(req,res,next) {

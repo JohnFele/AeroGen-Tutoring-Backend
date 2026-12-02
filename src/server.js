@@ -2,10 +2,12 @@ import app from './app.js';
 import { ENV } from './config/env.config.js';
 import { assertSupabaseConfigured } from './config/supabase.js';
 import { log, error } from './utils/logger.js';
+import {verifyConfiguredEnvironment} from './controllers/deploymentEnvironment.controller.js';
 
 const start = async () => {
   try {
     assertSupabaseConfigured();
+    await verifyConfiguredEnvironment();
     log('Supabase configuration loaded');
 
     const server = app.listen(ENV.PORT, () => {
