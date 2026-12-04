@@ -9,7 +9,7 @@ import { bookableStudents, bookingDay, bookingHours, bookingMonth, matchingSlots
 import { billingLimiter, payoutStatusLimiter, bookingRequestLimiter, courseAnswerLimiter, messagingAccountLimiter, supportLimiter } from '../middleware/rateLimit.middleware.js';
 import { billingOverview, changePlan, checkoutLesson, lessonQuote, confirmPlan, subscriptionQuote, readSubscriptionQuote, earningsStatement, lessonOutcome, lessonRating, myTicket, myTickets, newMemberBugReport, newTicket, rateTicketReply, myPayouts, refreshPayout, replyTicket, resolveTicket, subscriptionReceipt, tutorPayout } from '../controllers/billingSupport.controller.js';
 import { downloadBugScreenshot } from '../utils/bugReports.js';
-import { learningAction, learningHistory, learningProgress, learningRetention, markLearningTutorialSeen,personalLearningOptions,personalPlanLinkOptions } from '../controllers/learning.controller.js';
+import { learningAction, learningHistory, learningProgress, learningRetention, learningTutorial, markLearningTutorialSeen,personalLearningOptions,personalPlanLinkOptions } from '../controllers/learning.controller.js';
 import { tutorLibrary,saveLibraryBookmark,answerLibraryLesson,importLibraryProgress } from '../controllers/resources.controller.js';
 const router=Router();
 import { guardianControllers } from '../controllers/learnerConsent.controller.js';
@@ -53,6 +53,7 @@ router.get('/learning/plans/:plan/link-options',personalPlanLinkOptions);
 router.get('/learning/plans/:plan/history',learningHistory);
 router.post('/learning/actions',learningAction);
 router.post('/learning/tutorial',markLearningTutorialSeen);
+router.get('/learning/tutorial',learningTutorial);
 router.get('/billing/statement',billingLimiter,earningsStatement);
 router.get('/billing/payouts',myPayouts);
 router.post('/billing/payouts',billingLimiter,tutorPayout);

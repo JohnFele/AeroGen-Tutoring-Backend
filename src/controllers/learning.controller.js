@@ -38,7 +38,18 @@ export function personalPlanLinkOptions(req,res,next){
 }
 
 export function markLearningTutorialSeen(req,res,next) {
+  if(req.body?.event!==undefined){
+    const {event,version,requestId,planId,goalId}=req.body;
+    if(!['begin','pause','resume','replay','openPlan','savedGoal','chooseGoal','viewGoal','viewEvidence','savedEvidence','savedNote'].includes(event)
+      ||!Number.isInteger(version)||version<0||version>2147483646||!uuid(requestId)||(planId!=null&&!uuid(planId))||(goalId!=null&&!uuid(goalId))
+      ||Object.keys(req.body).some(key=>!['event','version','requestId','planId','goalId'].includes(key)))return invalid(res);
+    return rpc(req,res,next,'save_my_learning_tutorial',{_event:event,_version:version,_request:requestId,_plan:planId||null,_goal:goalId||null});
+  }
   return rpc(req,res,next,'mark_learning_tutorial_seen',{});
+}
+export function learningTutorial(req,res,next){
+  if(Object.keys(req.query||{}).length)return invalid(res);
+  return rpc(req,res,next,'my_learning_tutorial',{});
 }
 
 export function learnerAgeProfile(req,res,next) {
