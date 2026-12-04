@@ -14,6 +14,8 @@ Students can set score, skill and practice goals, record results, observations a
 
 Self-completion is distinct from a verified achievement. Learners can pause, complete, archive and reopen personal goals; reopening checks capacity. Existing learner-wide plan and goal quotas apply, with atomic reservations for concurrent requests. No trial grants free tuition.
 
+[JOH-19's canonical progress model](canonical-learning-progress.md) now supplies every calculation, chart and summary. Personal and tutor-reviewed series remain distinct; missing follow-up evidence is not zero progress, and practice targets are separate from academic achievements.
+
 ## Interfaces and UI updates
 
 - `GET /workspace/learning/personal-options` returns the owner's saved compatible study options.

@@ -32,4 +32,4 @@ The isolated native PostgreSQL/browser walkthrough covers request â†’ approval â
 
 The hosted smoke test `supabase/tests/personal_plan_tutor_linking.sql` rolls back every fixture. It verified consent, unverified historical evidence, tutor reads and post-revocation read/history denial. Existing counts remained 1 plan, 2 goals, 1 entry and 1 access record; the plan fingerprint stayed `7ffe4ea5abdc5f93e35cadc57d1bf149`. Zero fixture accounts remained. Security-advisor findings did not increase or change (ignoring observation timestamps).
 
-JOH-19 separately unifies progress calculations across consumers. The operator review gate for JOH-15 remains unchanged; this migration does not approve guardian requests or enable that public procedure.
+[JOH-19](canonical-learning-progress.md) now unifies progress calculations across consumers, preserving personal/shared source boundaries and accepted education/goal context. The operator review gate for JOH-15 remains unchanged; this migration does not approve guardian requests or enable that public procedure.
