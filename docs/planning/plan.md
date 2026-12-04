@@ -309,3 +309,21 @@ Public Pricing, student/tutor Pricing and admin Packages & pricing show the appr
 ## Simulated package activation — 22 November 2026
 
 The owner requested activation in simulated subscriptions. Free / Pro / Premium replace the preview/legacy offer cards, using the original public-site styling and dashboard styling respectively. The applied 20261122044148 migration publishes versioned software offers, retains paid contracts and existing credits, records owner authorisation without fake reviewer votes, and preserves independent future admin approvals. All charging remains simulated. UI review/payment/receipt flows were exercised with actual SQL in disposable Postgres. Feature enforcement, trials and the rest of the dependent build work remain open; this supersedes the Coming soon display-only approach above.
+
+## JOH-15 delivery — 4 December 2026
+
+Implemented the verified-email plus independent staff authority-review route selected by the operator. Guardian requests resume from saved learner profiles; expiring one-use email links never expose academic records. Staff record checked adult identity and authority evidence references, with version checks, audit, revocation and scope enforcement. Private RPC boundaries, atomic replacement/revocation, South African adulthood boundaries, deferred trials/purchases, retention cleanup and responsive dashboard/public screens are implemented. See [guardian authorisation](../guardian-authorisation.md).
+
+All four guardian migrations are applied to the sandbox Supabase project. The backend secret key and restricted RPC access have been verified without printing secrets or sending mail; Brevo accepts the configured API key. The hosted rollback smoke test leaves zero fixture accounts/requests. The flow remains disabled until a superuser reviews the actual screens and accepts the verification and retention procedure in Company actions → Platform settings → Guardian procedure. This is the agreed operator release gate, not an automatic or fabricated authorisation. JOH-15 awaits that review.
+
+## JOH-16 delivery — 4 December 2026
+
+Implemented owner-only personal plans before booking, from compatible saved subjects or tertiary modules. Structured education snapshots preserve historical context; self-recorded score, skill and practice tracking never implies tutor verification. Existing capacity, guardian and profile-readiness checks remain enforced. Modal saves patch the affected cache without reloading the background. The interactive tutorial follows successful saved actions. See [personal learning](../personal-learning.md).
+
+The migration is applied to sandbox Supabase. All 244 backend and 191 frontend tests pass; isolated PostgreSQL/browser checks cover the no-booking trial flow, mobile/desktop layouts, zero mutation document reloads and concurrent final-slot reservations. The hosted rollback smoke test preserved existing data, left no fixtures and introduced no security-advisor warnings. Tutor linking remains JOH-18, and the separate guardian-procedure release gate remains unchanged. Application changes await deployment.
+
+## JOH-18 delivery — 4 December 2026
+
+Implemented explicit personal-plan sharing via eligible subject bookings, with approved tutors, 90-day consent, pending requests, switching and withdrawal. Tertiary modules require an explicit learner-confirmed lesson mapping. Personal goal/evidence provenance is preserved; new shared goals use two-party agreement. Learner/tutor memberships remain independent, and chat eligibility is unchanged. See [tutor linking](../personal-plan-tutor-linking.md).
+
+The migration is applied to sandbox Supabase. All 253 backend and 198 frontend tests pass, along with lint and the production build. Native browser/database checks cover the real sharing UI, mixed personal/shared goals, mobile/desktop layouts, zero save-related document reloads, concurrent reads/writes and stale-version switch rejection. The hosted rollback test preserved existing data and left zero fixtures. Security-advisor findings are unchanged. Application changes remain pending commit/deployment; the guardian-procedure release gate remains unchanged.

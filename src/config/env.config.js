@@ -14,6 +14,7 @@ export const ENV = {
   FRONTEND_ORIGINS_DEV: process.env.FRONTEND_ORIGINS_DEV || 'http://localhost:5173',
   FRONTEND_ORIGINS_PROD: process.env.FRONTEND_ORIGINS_PROD || '',
   SUPABASE_URL: process.env.SUPABASE_URL || '',
+  SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '',
   SUPABASE_PUBLISHABLE_KEY: process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || '',
   BREVO_API_KEY: process.env.BREVO_API_KEY || '',
   BREVO_SENDER_EMAIL: process.env.BREVO_SENDER_EMAIL || '',

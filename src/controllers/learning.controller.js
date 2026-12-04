@@ -3,7 +3,7 @@ import { sendEntitlementError } from '../utils/entitlementErrors.js';
 
 const uuid = value => typeof value === 'string' && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
 const actions = new Set([
-  'enable','startPlan','approveAccess','declineAccess','revokeAccess','saveGoal','approveGoal','confirmGoal',
+  'enable','startPlan','startPersonalPlan','linkPersonalPlan','requestPersonalPlanAccess','approveAccess','declineAccess','revokeAccess','saveGoal','approveGoal','confirmGoal',
   'goalStatus','scheduleReview','assessment','verifyAssessment','correctAssessment','submitEvidence',
   'checkIn','reviewEvidence','addActivity','toggleActivity','feedback','reflection','planStatus','restoreGoals',
 ]);
@@ -28,6 +28,15 @@ export function learningProgress(req,res,next) {
   return rpc(req,res,next,'my_learning_progress',{ _plan: req.params.plan || null });
 }
 
+export function personalLearningOptions(req,res,next){
+  if(Object.keys(req.query).length)return invalid(res);
+  return rpc(req,res,next,'my_personal_learning_options',{});
+}
+export function personalPlanLinkOptions(req,res,next){
+  if(!uuid(req.params.plan)||Object.keys(req.query).length)return invalid(res);
+  return rpc(req,res,next,'my_personal_plan_link_options',{_plan:req.params.plan});
+}
+
 export function markLearningTutorialSeen(req,res,next) {
   return rpc(req,res,next,'mark_learning_tutorial_seen',{});
 }
@@ -45,7 +54,7 @@ export function learnerAgeProfile(req,res,next) {
 export function learningAction(req,res,next) {
   const { action,planId,version,requestId,data } = req.body || {};
   if (!actions.has(action) || !uuid(requestId) || !data || typeof data !== 'object' || Array.isArray(data)
-    || (!['enable','startPlan'].includes(action) && (!uuid(planId) || !Number.isInteger(version) || version < 1 || version > 2147483647))) {
+    || (!['enable','startPlan','startPersonalPlan','requestPersonalPlanAccess'].includes(action) && (!uuid(planId) || !Number.isInteger(version) || version < 1 || version > 2147483647))) {
     return invalid(res);
   }
   return rpc(req,res,next,'apply_learning_action',{
