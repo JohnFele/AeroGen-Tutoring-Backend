@@ -11,6 +11,7 @@ import { billingOverview, changePlan, checkoutLesson, lessonQuote, confirmPlan, 
 import { downloadBugScreenshot } from '../utils/bugReports.js';
 import { learningAction, learningHistory, learningProgress, learningRetention, learningTutorial, markLearningTutorialSeen,personalLearningOptions,personalPlanLinkOptions,studyChecklist,examPlanner,previewExamSchedule } from '../controllers/learning.controller.js';
 import { tutorLibrary,saveLibraryBookmark,answerLibraryLesson,importLibraryProgress } from '../controllers/resources.controller.js';
+import {downloadLibraryResource,downloadLibraryAsset} from '../controllers/resourceDelivery.controller.js';
 import {tutorTemplates,previewTutorTemplate,applyTutorTemplate,previewBulkTemplates,applyBulkTemplates} from '../controllers/learning.controller.js';
 const router=Router();
 import { guardianControllers } from '../controllers/learnerConsent.controller.js';
@@ -42,6 +43,8 @@ router.post('/billing/subscription/confirm',billingLimiter,confirmPlan);
 router.get('/billing/subscription/receipts/:id',subscriptionReceipt);
 router.use(requireTutorApproval);
 router.get('/resources',requireFeature('tutor.resources.free'),tutorLibrary);
+router.get('/resources/:id/download',downloadLibraryResource);
+router.get('/resources/:id/assets/:asset',downloadLibraryAsset());
 router.post('/resources/import',importLibraryProgress);
 router.post('/resources/:id/save',saveLibraryBookmark);
 router.post('/resources/:id/lessons/:lesson/answer',courseAnswerLimiter,answerLibraryLesson);

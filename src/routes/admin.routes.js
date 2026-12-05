@@ -13,6 +13,7 @@ import { adminSupportCheckIn, adminSupportProgress, adminTicket, triageTicket, u
 import { downloadBugScreenshot } from '../utils/bugReports.js';
 import { learningClearance } from '../controllers/learning.controller.js';
 import { adminLibrary,saveLibraryItem,archiveLibraryItem } from '../controllers/resources.controller.js';
+import {downloadLibraryAsset,uploadLibraryAsset,deleteLibraryAsset} from '../controllers/resourceDelivery.controller.js';
 const router=Router();
 import { guardianControllers } from '../controllers/learnerConsent.controller.js';
 import { promoteAdmin,staffList } from '../controllers/staffActions.controller.js';
@@ -60,6 +61,9 @@ router.delete('/openings/:id',deleteOpening);
 router.get('/enquiries',listEnquiries);
 router.get('/faqs',listFaqs);
 router.get('/resources',adminLibrary);
+router.post('/resources/:id/assets',supportLimiter,uploadLibraryAsset);
+router.get('/resources/:id/assets/:asset',downloadLibraryAsset(true));
+router.delete('/resources/:id/assets/:asset',supportLimiter,deleteLibraryAsset);
 router.post('/resources',saveLibraryItem);
 router.patch('/resources/:id',saveLibraryItem);
 router.delete('/resources/:id',archiveLibraryItem);
