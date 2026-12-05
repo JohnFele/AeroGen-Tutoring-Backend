@@ -9,9 +9,9 @@ const actions = new Set([
 ]);
 const invalid = res => res.status(400).json({ message: 'Check the learning form and try again.' });
 
-async function rpc(req, res, next, name, args) {
+async function rpc(req, res, next, name, args, timeout=15000) {
   try {
-    const { data, error } = await req.supabase.rpc(name, args).abortSignal(AbortSignal.timeout(15000));
+    const { data, error } = await req.supabase.rpc(name, args).abortSignal(AbortSignal.timeout(timeout));
     if (error) {
       if(sendEntitlementError(error,res))return;
       if (isBookingSchemaUnavailable(error)) return res.status(503).json({ message: 'Learning progress is temporarily unavailable.' });
@@ -50,6 +50,76 @@ export function markLearningTutorialSeen(req,res,next) {
 export function learningTutorial(req,res,next){
   if(Object.keys(req.query||{}).length)return invalid(res);
   return rpc(req,res,next,'my_learning_tutorial',{});
+}
+
+export function studyChecklist(req,res,next){
+  if(req.method==='GET'){
+    const page=Number(req.query.page??1),status=req.query.status??'open';
+    if(!Number.isInteger(page)||page<1||page>10000||!['open','completed','archived','all'].includes(status)||Object.keys(req.query).some(key=>!['page','status'].includes(key)))return invalid(res);
+    return rpc(req,res,next,'my_study_checklist',{_status:status,_page:page});
+  }
+  const {action,itemId=null,version=null,requestId,data={}}=req.body||{};
+  if(!['create','edit','complete','reopen','archive','restore'].includes(action)||!uuid(requestId)
+    ||(action==='create'?(itemId!==null||version!==null):(!uuid(itemId)||!Number.isInteger(version)||version<1||version>=2147483647))
+    ||!data||typeof data!=='object'||Array.isArray(data)||Object.keys(req.body).some(key=>!['action','itemId','version','requestId','data'].includes(key)))return invalid(res);
+  return rpc(req,res,next,'change_my_study_checklist',{_action:action,_item:itemId,_version:version,_request:requestId,_data:data});
+}
+
+export function examPlanner(req,res,next){
+  if(req.method==='GET'){
+    const page=Number(req.query.page??1),status=req.query.status??(req.params?.exam?'all':'active');
+    if(!Number.isInteger(page)||page<1||page>10000||!['active','archived','all'].includes(status)||(req.params?.exam&&!uuid(req.params.exam))||Object.keys(req.query).some(key=>!['page','status'].includes(key)))return invalid(res);
+    return rpc(req,res,next,'my_exam_planner',{_status:status,_page:page,_exam:req.params?.exam||null});
+  }
+  const {action,examId=null,version=null,requestId,data={}}=req.body||{};
+  if(!['create','edit','archive','restore'].includes(action)||!uuid(requestId)
+    ||(action==='create'?(examId!==null||version!==null):(!uuid(examId)||!Number.isInteger(version)||version<1||version>=2147483647))
+    ||!data||typeof data!=='object'||Array.isArray(data)||Object.keys(req.body).some(key=>!['action','examId','version','requestId','data'].includes(key)))return invalid(res);
+  return rpc(req,res,next,'change_my_exam_planner',{_action:action,_exam:examId,_version:version,_request:requestId,_data:data});
+}
+export function previewExamSchedule(req,res,next){
+  const {examId=null,data,suggest=true}=req.body||{};
+  if((examId!==null&&!uuid(examId))||typeof suggest!=='boolean'||!data||typeof data!=='object'||Array.isArray(data)||Object.keys(req.body).some(key=>!['examId','data','suggest'].includes(key)))return invalid(res);
+  return rpc(req,res,next,'preview_my_exam_schedule',{_exam:examId,_data:data,_suggest:suggest});
+}
+
+export function tutorTemplates(req,res,next){
+  if(req.method==='GET'){
+    const page=Number(req.query.page??1),status=req.query.status??'all';
+    if(!Number.isInteger(page)||page<1||page>10000||!['all','active','excess'].includes(status)||Object.keys(req.query).some(key=>!['page','status'].includes(key)))return invalid(res);
+    return rpc(req,res,next,'my_tutor_templates',{_status:status,_page:page});
+  }
+  const {action,templateId=null,version=null,requestId,data={}}=req.body||{};
+  if(!['create','edit','duplicate','prioritize','delete'].includes(action)||!uuid(requestId)
+    ||(action==='create'?(templateId!==null||version!==null):(!uuid(templateId)||!Number.isInteger(version)||version<1||version>=2147483647))
+    ||!data||typeof data!=='object'||Array.isArray(data)||Object.keys(req.body).some(key=>!['action','templateId','version','requestId','data'].includes(key)))return invalid(res);
+  return rpc(req,res,next,'change_my_tutor_template',{_action:action,_id:templateId,_version:version,_request:requestId,_data:data});
+}
+export function previewTutorTemplate(req,res,next){
+  const {templateId,planId}=req.body||{};
+  if(!uuid(templateId)||!uuid(planId)||Object.keys(req.body).some(key=>!['templateId','planId'].includes(key)))return invalid(res);
+  return rpc(req,res,next,'preview_my_tutor_template',{_id:templateId,_plan:planId});
+}
+export function applyTutorTemplate(req,res,next){
+  const {templateId,templateVersion,planId,planVersion,requestId,data}=req.body||{};
+  if(!uuid(templateId)||!uuid(planId)||!uuid(requestId)||![templateVersion,planVersion].every(n=>Number.isInteger(n)&&n>0&&n<2147483647)
+    ||!data||typeof data!=='object'||Array.isArray(data)||Object.keys(req.body).some(key=>!['templateId','templateVersion','planId','planVersion','requestId','data'].includes(key)))return invalid(res);
+  return rpc(req,res,next,'apply_my_tutor_template',{_id:templateId,_template_version:templateVersion,_plan:planId,_plan_version:planVersion,_request:requestId,_data:data});
+}
+
+const validBulkList=items=>Array.isArray(items)&&items.length>0&&items.length<=20;
+const validVersion=value=>Number.isInteger(value)&&value>0&&value<2147483647;
+export function previewBulkTemplates(req,res,next){
+  const {templateId,planIds}=req.body||{};
+  if(!uuid(templateId)||!validBulkList(planIds)||!planIds.every(uuid)||new Set(planIds).size!==planIds.length||Object.keys(req.body).some(key=>!['templateId','planIds'].includes(key)))return invalid(res);
+  return rpc(req,res,next,'preview_my_bulk_templates',{_id:templateId,_plans:planIds},55000);
+}
+export function applyBulkTemplates(req,res,next){
+  const {templateId,templateVersion,items}=req.body||{};
+  if(!uuid(templateId)||!validVersion(templateVersion)||!validBulkList(items)||Object.keys(req.body).some(key=>!['templateId','templateVersion','items'].includes(key))
+    ||items.some(item=>!item||!uuid(item.planId)||!uuid(item.requestId)||!validVersion(item.planVersion)||!item.data||typeof item.data!=='object'||Array.isArray(item.data)||Object.keys(item).some(key=>!['planId','planVersion','requestId','data'].includes(key)))
+    ||new Set(items.map(item=>item.planId)).size!==items.length||new Set(items.map(item=>item.requestId)).size!==items.length)return invalid(res);
+  return rpc(req,res,next,'apply_my_bulk_templates',{_id:templateId,_template_version:templateVersion,_items:items},55000);
 }
 
 export function learnerAgeProfile(req,res,next) {
