@@ -72,3 +72,5 @@ export const courseAnswerLimiter=rateLimit({windowMs:60*1000,max:30,keyGenerator
  standardHeaders:true,legacyHeaders:false,message:{message:'Please wait a minute before checking more course answers.'}});
 export const learningReportLimiter=rateLimit({windowMs:10*60*1000,max:10,keyGenerator:req=>req.userId||req.ip,
  standardHeaders:true,legacyHeaders:false,message:{message:'Please wait before generating more reports. Your learning records are unchanged.'}});
+export const learningAnalysisLimiter=rateLimit({windowMs:60*1000,max:30,keyGenerator:req=>req.userId||req.ip,
+ standardHeaders:true,legacyHeaders:false,message:{message:'Please wait a minute before requesting more learning analyses.'}});

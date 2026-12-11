@@ -14,7 +14,8 @@ import { tutorLibrary,saveLibraryBookmark,answerLibraryLesson,importLibraryProgr
 import {downloadLibraryResource,downloadLibraryAsset} from '../controllers/resourceDelivery.controller.js';
 import {downloadLearningReport} from '../controllers/learningReports.controller.js';
 import {reportSchedules,changeReportSchedule,downloadScheduledReport} from '../controllers/reportSchedules.controller.js';
-import {learningReportLimiter} from '../middleware/rateLimit.middleware.js';
+import {learningAnalytics} from '../controllers/learningAnalytics.controller.js';
+import {learningReportLimiter,learningAnalysisLimiter} from '../middleware/rateLimit.middleware.js';
 import {tutorTemplates,previewTutorTemplate,applyTutorTemplate,previewBulkTemplates,applyBulkTemplates} from '../controllers/learning.controller.js';
 const router=Router();
 import { guardianControllers } from '../controllers/learnerConsent.controller.js';
@@ -55,6 +56,7 @@ router.post('/resources/import',importLibraryProgress);
 router.post('/resources/:id/save',saveLibraryBookmark);
 router.post('/resources/:id/lessons/:lesson/answer',courseAnswerLimiter,answerLibraryLesson);
 router.get('/learning',learningProgress);
+router.get('/learning/analytics',learningAnalysisLimiter,learningAnalytics);
 router.post('/learning/reports/:report/download',learningReportLimiter,downloadScheduledReport);
 router.post('/learning/plans/:plan/report',learningReportLimiter,downloadLearningReport);
 router.get('/learning/templates',tutorTemplates);
