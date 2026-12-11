@@ -12,7 +12,7 @@ import { listSafetyCases, openSafetyCase, reviewSafetyCase } from '../controller
 import { adminSupportCheckIn, adminSupportProgress, adminTicket, triageTicket, updateTicket } from '../controllers/billingSupport.controller.js';
 import { downloadBugScreenshot } from '../utils/bugReports.js';
 import { learningClearance } from '../controllers/learning.controller.js';
-import { adminLibrary,saveLibraryItem,archiveLibraryItem } from '../controllers/resources.controller.js';
+import { adminLibrary,saveLibraryItem,archiveLibraryItem,libraryHistory } from '../controllers/resources.controller.js';
 import {downloadLibraryAsset,uploadLibraryAsset,deleteLibraryAsset} from '../controllers/resourceDelivery.controller.js';
 const router=Router();
 import { guardianControllers } from '../controllers/learnerConsent.controller.js';
@@ -61,6 +61,7 @@ router.delete('/openings/:id',deleteOpening);
 router.get('/enquiries',listEnquiries);
 router.get('/faqs',listFaqs);
 router.get('/resources',adminLibrary);
+router.get('/resources/:id/history',libraryHistory);
 router.post('/resources/:id/assets',supportLimiter,uploadLibraryAsset);
 router.get('/resources/:id/assets/:asset',downloadLibraryAsset(true));
 router.delete('/resources/:id/assets/:asset',supportLimiter,deleteLibraryAsset);

@@ -18,6 +18,11 @@ async function invoke(req,res,next,name,args){
 const invalid=res=>res.status(400).json({message:'Check the library item and required fields.'});
 export const tutorLibrary=(req,res,next)=>invoke(req,res,next,'my_tutor_resource_library',{});
 export const adminLibrary=(req,res,next)=>invoke(req,res,next,'admin_tutor_library',{});
+export function libraryHistory(req,res,next){
+  const before=req.query.beforeVersion==null?null:Number(req.query.beforeVersion);
+  if(!itemId(req.params.id)||before!==null&&(!version(before)||before>2147483647)||Object.keys(req.query).some(key=>key!=='beforeVersion'))return invalid(res);
+  return invoke(req,res,next,'admin_tutor_library_history',{_id:req.params.id,_before:before});
+}
 export function saveLibraryItem(req,res,next){
   const{item,expectedVersion=null}=req.body||{};
   if(!item||typeof item!=='object'||Array.isArray(item)||!itemId(item.id)||(expectedVersion!==null&&!version(expectedVersion)))return invalid(res);
