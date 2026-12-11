@@ -1,0 +1,79 @@
+{
+  "reportId": "b2800000-0000-4000-8000-000000000001",
+  "generatedAt": "2026-12-11T08:00:00Z",
+  "dataAsOf": "2026-12-11T08:00:00Z",
+  "requestedBy": {
+    "name": "José Ndlovu",
+    "role": "student"
+  },
+  "period": {
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "through": "2026-11-30"
+  },
+  "plan": {
+    "studentName": "José Ndlovu",
+    "subject": "Mathematics",
+    "title": "Grade 12 Algebra",
+    "level": "Grade 12",
+    "context": "CAPS DBE"
+  },
+  "goals": [
+    {
+      "title": "Solve linear equations",
+      "criteria": "Complete comparable independent equations without prompts.",
+      "type": "score",
+      "target": 75,
+      "currentStatus": "active",
+      "goalRevision": 1,
+      "dueDate": "2027-01-01",
+      "result": {
+        "metric": "score",
+        "source": "tutor_reviewed",
+        "baseline": 45,
+        "current": 60,
+        "progress": 50,
+        "change": 15,
+        "detail": "45% to 60%, target 75%",
+        "sampleCount": 2,
+        "qualifyingCount": 0,
+        "requiredCount": 1,
+        "minimumGapDays": 7,
+        "academicAchievement": false
+      }
+    }
+  ],
+  "observations": {
+    "assessments": [
+      {
+        "date": "2026-11-01",
+        "title": "Baseline check",
+        "score": 45,
+        "maxScore": 100,
+        "percentage": 45,
+        "verified": true,
+        "reviewed": true,
+        "conditions": "Independent",
+        "comparable": true,
+        "source": "Tutor assessed",
+        "category": "school_test"
+      },
+      {
+        "date": "2026-11-10",
+        "title": "Follow-up check",
+        "score": 30,
+        "maxScore": 50,
+        "percentage": 60,
+        "verified": true,
+        "reviewed": true,
+        "conditions": "Independent",
+        "comparable": true,
+        "source": "Tutor assessed",
+        "category": "school_test"
+      }
+    ],
+    "work": [],
+    "practice": [],
+    "notes": []
+  }
+}

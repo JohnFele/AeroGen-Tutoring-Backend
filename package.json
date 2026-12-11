@@ -13,7 +13,8 @@
     "express": "^4.18.2",
     "express-rate-limit": "^6.7.0",
     "express-validator": "^6.15.0",
-    "helmet": "^7.0.0"
+    "helmet": "^7.0.0",
+    "pdfkit": "0.21.0"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.17",
