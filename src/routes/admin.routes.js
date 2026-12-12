@@ -17,6 +17,7 @@ import {downloadLibraryAsset,uploadLibraryAsset,deleteLibraryAsset} from '../con
 const router=Router();
 import { guardianControllers } from '../controllers/learnerConsent.controller.js';
 import { promoteAdmin,staffList } from '../controllers/staffActions.controller.js';
+import {featuredSelection,featuredReviewQueue} from '../controllers/featuredSelection.controller.js';
 router.use(authorize,authorizeRole(['admin','superUser']));
 router.use((req,res,next)=>{res.set('Cache-Control','no-store');next();});
 router.get('/data',adminData);
@@ -42,6 +43,9 @@ router.patch('/safety-cases/:id',reviewSafetyCase);
 router.get('/platform-settings',adminPlatformSettings);
 router.put('/platform-settings',savePlatformSettings);
 router.get('/tutors',listAdminTutors);
+router.get('/featured-reviews',featuredReviewQueue);
+router.get('/tutors/:id/featured',featuredSelection);
+router.post('/tutors/:id/featured',supportLimiter,featuredSelection);
 router.get('/tutors/:id/audit',tutorAudit);
 router.patch('/tutors/:id',editAdminTutor);
 router.get('/applications', listApplications);

@@ -2,7 +2,7 @@ import { isBookingSchemaUnavailable } from '../utils/bookingSchema.js';
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const stringLimits = { public_name: 160, bio: 4000, city: 160, province: 160, qualification: 250, institution: 250, certifications: 2000, teaching_style: 4000, students_per_session: 20, avatar_url: 2048 };
-const boolFields = new Set(['is_approved','is_accepting_students','is_featured']);
+const boolFields = new Set(['is_approved','is_accepting_students']);
 const arrayFields = new Set(['student_age_groups','availability_slots','teaching_modes']);
 const numericFields = { hourly_rate: [1,10000], online_hourly_rate:[1,10000], in_person_hourly_rate:[1,10000], years_experience: [0,80], year_completed: [1900,new Date().getFullYear()] };
 
@@ -53,12 +53,18 @@ async function allRows(client,table,columns,key='id') {
   }
 }
 const tutorColumns='*,profiles!tutor_profiles_user_id_fkey(id,first_name,last_name,email,phone,role,updated_at),tutor_subjects(subjects(id,name,slug))';
+async function featuredTutors(client,tutors){
+  if(!tutors.length)return [];
+  const directory=await allRows(client,'tutor_directory','id,is_featured');
+  const active=new Set(directory.filter(tutor=>tutor.is_featured).map(tutor=>tutor.id));
+  return tutors.map(tutor=>({...tutor,is_featured:active.has(tutor.user_id)}));
+}
 export const tutorAudit=async(req,res,next)=>{
   if(!uuid.test(req.params.id))return res.status(400).json({message:'Invalid tutor ID.'});
   try{const {data,error}=await req.supabase.from('tutor_profile_audit').select('id,actor_id,created_at,before_data,after_data,profiles!tutor_profile_audit_actor_id_fkey(first_name,last_name)').eq('tutor_id',req.params.id).order('created_at',{ascending:false}).limit(20);if(error)throw error;return res.json({audit:data});}catch(error){return next(error);}
 };
 export const listAdminTutors=async(req,res,next)=>{
-  try { const tutors=await allRows(req.supabase,'tutor_profiles',tutorColumns,'user_id'); return res.json({tutors}); } catch(error){return next(error);}
+  try { const tutors=await allRows(req.supabase,'tutor_profiles',tutorColumns,'user_id'); return res.json({tutors:await featuredTutors(req.supabase,tutors)}); } catch(error){return next(error);}
 };
 export const editAdminTutor=async(req,res,next)=>{
   if(!uuid.test(req.params.id)) return res.status(400).json({message:'Invalid tutor ID.'});
@@ -73,7 +79,7 @@ export const editAdminTutor=async(req,res,next)=>{
     }
     const {data,error:readError}=await req.supabase.from('tutor_profiles').select(tutorColumns).eq('user_id',req.params.id).single();
     if(readError) throw readError;
-    return res.json({message:'Tutor profile saved.',tutor:data});
+    return res.json({message:'Tutor profile saved.',tutor:(await featuredTutors(req.supabase,[data]))[0]});
   } catch(error){return next(error);}
 };
 export const adminData=async(req,res,next)=>{
@@ -90,6 +96,6 @@ export const adminData=async(req,res,next)=>{
     const bookingMetrics = bookingMetricsAvailable ? metrics.data : { bookings: [], bookingActivity: [], payments: [] };
     const liveIds=new Set(users.map(user=>user.id));
     const liveMetrics=Object.fromEntries(Object.entries(bookingMetrics).map(([key,value])=>[key,Array.isArray(value)?value.filter(row=>!row.demo):value]));
-    return res.json({users,tutors,...liveMetrics,applications:applications.filter(row=>liveIds.has(row.user_id)),bookingMetricsAvailable,activeAccounts:activeAccounts.data ? {live:activeAccounts.data.live} : null});
+    return res.json({users,tutors:await featuredTutors(req.supabase,tutors),...liveMetrics,applications:applications.filter(row=>liveIds.has(row.user_id)),bookingMetricsAvailable,activeAccounts:activeAccounts.data ? {live:activeAccounts.data.live} : null});
   } catch(error){return next(error);}
 };

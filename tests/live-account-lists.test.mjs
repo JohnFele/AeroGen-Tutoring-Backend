@@ -9,7 +9,7 @@ test('student and tutor admin lists exclude demo accounts at query time', async 
   for(const [handler,key] of [[listStudents,'students'],[listAdminTutors,'tutors']]) {
     let filtered=false;
     const supabase={from(){return {select(){return this;},eq(){return this;},is(field,value){assert.equal(field,'demo_dataset');assert.equal(value,null);filtered=true;return this;},order(){return this;},range(){return this;},abortSignal:async()=>({data:filtered?[{id:'live'}]:[{id:'demo',demo_dataset:'test'}]})};}};
-    const response=res();await handler({supabase},response,assert.ifError);assert(filtered);assert.deepEqual(response.body[key],[{id:'live'}]);
+    const response=res();await handler({supabase},response,assert.ifError);assert(filtered);assert.deepEqual(response.body[key],[key==='tutors'?{id:'live',is_featured:false}:{id:'live'}]);
   }
 });
 

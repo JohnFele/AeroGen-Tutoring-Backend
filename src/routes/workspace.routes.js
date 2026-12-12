@@ -20,12 +20,15 @@ import {tutorTemplates,previewTutorTemplate,applyTutorTemplate,previewBulkTempla
 const router=Router();
 import { guardianControllers } from '../controllers/learnerConsent.controller.js';
 import { bookingActionFailure } from '../controllers/staffActions.controller.js';
+import {myFeaturedStatus,saveFeaturedRequest} from '../controllers/featured.controller.js';
 router.use(authorize);
 router.use(messagingAccountLimiter);
 router.get('/guardian-authorisation',guardianControllers.mine);
 router.post('/guardian-authorisation',supportLimiter,guardianControllers.request);
 router.delete('/guardian-authorisation/:id',supportLimiter,guardianControllers.cancel);
 router.get('/entitlements',myEntitlements);
+router.get('/featured',myFeaturedStatus);
+router.post('/featured',supportLimiter,saveFeaturedRequest);
 router.get('/entitlements/check',checkEntitlement);
 router.post('/trial',billingLimiter,startFeatureTrial);
 router.get('/tickets',myTickets);

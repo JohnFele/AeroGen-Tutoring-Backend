@@ -1,0 +1,20 @@
+create role anon;create role authenticated;create role service_role;
+create schema private;create schema auth;
+grant usage on schema private,auth to anon,authenticated,service_role;
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;
+create table public.profiles(id uuid primary key,role text,email text,is_verified boolean default true,profile_setup_pending boolean default false,identity_correction_required boolean default false,curriculum_codes text[] default array['DBE'],teaching_level_codes text[] default array['fet']);
+create function private.is_platform_admin() returns boolean language sql stable security definer set search_path='' as $$select coalesce(auth.jwt()->>'aal'='aal2',false) and exists(select 1 from public.profiles where id=auth.uid() and role in('admin','superUser'))$$;
+create function private.tutor_identity_is_clear(uuid) returns boolean language sql stable security definer set search_path='' as $$select not identity_correction_required from public.profiles where id=$1$$;
+create table public.tutor_profiles(user_id uuid primary key references public.profiles(id),is_approved boolean default true,is_accepting_students boolean default true,is_featured boolean default false,demo_dataset text,public_name text default 'Test tutor',bio text default 'A complete public teaching profile.',city text default 'Johannesburg',qualification text default 'Degree',teaching_modes text[] default array['online'],online_hourly_rate numeric default 200,in_person_hourly_rate numeric default 300);
+create table public.subjects(id bigint primary key,is_active boolean default true);
+create table public.tutor_subjects(tutor_id uuid,subject_id bigint,curriculum_codes text[] default array['DBE']);
+create table private.tutor_library_items(id text primary key,kind text,title text,description text,category text,format text,minutes integer,status text default 'published',minimum_tier text default 'free',mandatory_free boolean default true,audience text default 'tutors',lessons jsonb default '[]',supporting_resource_id text,content_version integer default 1);
+create table private.tutor_course_progress(owner uuid,item_id text,content_version integer,lesson_id text,source text default 'quiz');
+create table private.fixture_slots(tutor_id uuid,starts_at timestamptz);
+-- The production booking matcher has its own integration suite. This fixture supplies its result boundary.
+create function private.matching_booking_starts(uuid,uuid,integer) returns setof timestamptz language sql stable as $$select starts_at from private.fixture_slots where tutor_id=$1 and starts_at>now()$$;
+create view public.tutor_directory with(security_invoker=true) as select tp.user_id id,tp.is_featured,p.role from public.tutor_profiles tp join public.profiles p on p.id=tp.user_id;
+grant select on public.profiles to anon,authenticated;
+grant select on public.tutor_profiles,public.tutor_directory to anon,authenticated;
+grant update(is_featured) on public.tutor_profiles to authenticated;

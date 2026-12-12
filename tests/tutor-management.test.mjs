@@ -13,6 +13,7 @@ test('reject malformed values and incomplete changes',()=>{
 })
 test('conflicting concurrent edits return 409 and do not read back or report success',async()=>{
  let result;const res={status(code){this.code=code;return this},json(body){result=body;return this}}
- await editAdminTutor({params:{id:'de000000-0000-4000-8000-000000000201'},body:edit({is_featured:true}),supabase:{rpc:()=>({abortSignal:async()=>({error:{code:'PT409'}})}),from(){throw Error('must not read after conflict')}}},res,error=>{throw error})
+ await editAdminTutor({params:{id:'de000000-0000-4000-8000-000000000201'},body:edit({is_accepting_students:true}),supabase:{rpc:()=>({abortSignal:async()=>({error:{code:'PT409'}})}),from(){throw Error('must not read after conflict')}}},res,error=>{throw error})
  assert.equal(res.code,409);assert.match(result.message,/Reload/)
 })
+test('Featured cannot be awarded or removed through generic tutor profile edits',()=>{for(const is_featured of [true,false])assert.throws(()=>validateTutorEdit(edit({is_featured})),/Unsupported tutor field/)})
