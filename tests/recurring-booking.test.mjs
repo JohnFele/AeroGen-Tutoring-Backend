@@ -11,8 +11,13 @@ test('recurring requests delegate all price and credit decisions to the atomic d
  assert.equal(calls,1);assert.equal(res.code,201);assert.deepEqual(res.body,result);
 });
 test('invalid recurring counts, frequencies and request keys are rejected before any write',async()=>{
- for(const series of [{...body.series,count:1},{...body.series,count:13},{...body.series,count:2.5},{...body.series,frequency:'yearly'},{...body.series,requestId:'bad'}]){
+ for(const series of [null,false,[],{...body.series,price:0},{...body.series,count:1},{...body.series,count:13},{...body.series,count:2.5},{...body.series,frequency:'yearly'},{...body.series,requestId:'bad'}]){
   const res=response();await requestBooking({body:{...body,series},userId:student,supabase:{rpc:()=>assert.fail('invalid series reached database')}},res,assert.ifError);assert.equal(res.code,400);
  }
  const res=response();await recurringBookingOptions({query:{tutorId:tutor,startsAt:body.startsAt,duration:'60',frequency:'weekly',count:'NaN'},userId:student},res,assert.ifError);assert.equal(res.code,400);
+});
+test('Preview entitlement errors keep the initiator identity and required tier for contextual UI locks',async()=>{
+ const res=response(),supabase={rpc(name,args){assert.equal(name,'recurring_booking_options');assert.equal(args._student,student);return{abortSignal:async()=>({error:{code:'42501',message:'Premium is required for this feature.',details:JSON.stringify({kind:'entitlement',code:'FEATURE_TIER_REQUIRED',ownerId:student,feature:'booking.recurring.daily',requiredTier:'premium'})}})}}};
+ await recurringBookingOptions({query:{tutorId:tutor,startsAt:body.startsAt,duration:'60',frequency:'daily',count:'2'},userId:student,supabase},res,assert.ifError);
+ assert.equal(res.code,403);assert.equal(res.body.ownerId,student);assert.equal(res.body.requiredTier,'premium');
 });

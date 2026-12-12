@@ -1,4 +1,5 @@
 import express from 'express';
+import {requestObservability,recordOperationalEvent} from './services/observability.js';
 import {publicDeploymentEnvironment} from './controllers/deploymentEnvironment.controller.js';
 import { sendEntitlementError } from './utils/entitlementErrors.js';
 import helmet from 'helmet';
@@ -13,6 +14,7 @@ import {platformGate as defaultPlatformGate,requireApplicationsOpen} from './mid
 
 export function createApp({platformGate=defaultPlatformGate,corsConfig=corsOptions}={}) {
 const app = express();
+app.use(requestObservability);
 
 app.use(helmet());
 app.use(preventPrivateCaching);
@@ -39,7 +41,7 @@ app.use((err, req, res, next) => {
   if(err.code==='PT403')return res.status(403).json({code:'APPLICATIONS_PAUSED',message:'New tutor applications are temporarily paused.'});
   if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid JSON' });
   if (err.type === 'entity.too.large') return res.status(413).json({ message: 'The submitted files are too large. Check each document size and try again.' });
-  console.error('Unhandled server error:', err.message);
+  recordOperationalEvent('server_failure',{status:500});
   res.status(500).json({ error: 'Internal server error' });
 });
 

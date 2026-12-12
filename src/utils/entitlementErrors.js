@@ -8,7 +8,7 @@ export function entitlementError(error) {
     const data = JSON.parse(error.details ?? error.detail ?? 'null');
     if (data?.kind !== 'entitlement' || !codes.has(data.code)) return null;
     const body = { code: data.code, message: error.message || 'This feature is unavailable.' };
-    for (const key of ['feature','ownerId','requiredTier','currentTier','readiness','limitKey','limit','used','requested','version','validUntil'])
+    for (const key of ['feature','ownerId','requiredTier','currentTier','readiness','limitKey','limit','used','requested','version','validUntil','releaseStage'])
       if (Object.hasOwn(data,key)) body[key]=data[key];
     return { status: 403, body };
   } catch { return null; }

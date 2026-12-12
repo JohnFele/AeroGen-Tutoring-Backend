@@ -1,6 +1,7 @@
 import { listApplications, reviewApplication, applicationDocument } from '../controllers/application.controller.js';
 import { listStudents, studentDetails, editStudent } from '../controllers/studentAdmin.controller.js';
 import { Router } from 'express';
+import {operations,releaseControls,releasePilots} from '../controllers/operations.controller.js';
 import { listCatalogues, saveCatalogue, reviewCatalogue } from '../controllers/membershipCatalogue.controller.js';
 import { authorize,authorizeRole } from '../middleware/auth.middleware.js';
 import { adminData,listAdminTutors,editAdminTutor,tutorAudit } from '../controllers/tutorAdmin.controller.js';
@@ -21,6 +22,11 @@ import {featuredSelection,featuredReviewQueue} from '../controllers/featuredSele
 router.use(authorize,authorizeRole(['admin','superUser']));
 router.use((req,res,next)=>{res.set('Cache-Control','no-store');next();});
 router.get('/data',adminData);
+router.get('/operations',operations);
+router.get('/release-controls',releaseControls);
+router.put('/release-controls',supportLimiter,authorizeRole('superUser'),releaseControls);
+router.get('/release-pilots',releasePilots);
+router.post('/release-pilots',supportLimiter,releasePilots);
 router.get('/guardian-requests',guardianControllers.list);
 router.patch('/guardian-requests/:id',supportLimiter,guardianControllers.review);
 router.get('/guardian-policy',guardianControllers.policy);

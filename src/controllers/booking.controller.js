@@ -117,7 +117,7 @@ export function requestBooking(req, res, next) {
     typeof notes !== 'string' || notes.length > 2000 ||
     (curriculumCode !== undefined && (typeof curriculumCode !== 'string' || curriculumCode.length > 60 ||
       !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(curriculumCode)))) return bad(res, 'Choose a subject, available time, teaching format and duration.');
-  if(series && (!['daily','weekly','monthly'].includes(series.frequency)||!Number.isInteger(series.count)||series.count<2||series.count>12||!uuid.test(series.requestId)))return bad(res,'Choose 2 to 12 daily, weekly or monthly lessons.');
+  if(series!==undefined && (!series||typeof series!=='object'||Array.isArray(series)||Object.keys(series).some(key=>!['frequency','count','requestId'].includes(key))||!['daily','weekly','monthly'].includes(series.frequency)||!Number.isInteger(series.count)||series.count<2||series.count>12||!uuid.test(series.requestId)))return bad(res,'Choose 2 to 12 daily, weekly or monthly lessons.');
   return rpc(req.supabase, series ? 'request_recurring_tutoring_booking' : 'request_tutoring_booking', {
     _tutor: tutorId, _student: studentId, _subject: subjectId, _starts_at: startsAt, _duration: duration,
     _mode: mode, _type: type, _notes: notes.trim(),

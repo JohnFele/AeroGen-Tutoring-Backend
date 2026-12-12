@@ -3,5 +3,6 @@ dist/
 .env*
 !.env.example
 .local/
+verification-artifacts/
 supabase/.temp/
 *.sh

@@ -44,7 +44,7 @@ export const getDraft=async(req,res,next)=>{
 };
 async function removeFiles(req,paths){
   if(!paths.length)return;
-  try{const {error}=await req.supabase.storage.from(applicationBucket).remove(paths);if(error)console.error('Could not clean up unattached draft files:',error.message);}catch(error){console.error('Could not clean up unattached draft files:',error.message);}
+  try{const {error}=await req.supabase.storage.from(applicationBucket).remove(paths);if(error)console.error('Unattached draft cleanup is pending.');}catch{console.error('Unattached draft cleanup is pending.');}
 }
 export const saveDraft=async(req,res,next)=>{
   if(req.body?.accountId&&req.body.accountId!==req.userId)return res.status(403).json({message:'Your signed-in account changed. Reload the application before saving.'});

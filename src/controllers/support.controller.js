@@ -116,15 +116,14 @@ export const deliverSupportEmail = async (body, options = {}) => {
     });
 
     if (!response.ok) {
-      const detail = await response.text();
-      console.error('Brevo support email failed:', response.status, detail);
+      console.error('Support email delivery failed.', {status:response.status});
       return { status: 502, deliveryStatus: 'failed', message: 'We could not send your support request. Please try again shortly.' };
     }
 
     let providerId=null; try { providerId=(await response.json()).messageId || null; } catch { /* Some provider responses have no JSON body. */ }
     return { status: 202, providerId, message: options.siteSuccessMessage || 'Your support request was sent. We’ll get back to you by email.' };
   } catch (error) {
-    console.error('Brevo support email request failed:', error);
+    console.error('Support email delivery status is unknown.');
     return { status: 502, deliveryStatus: 'unknown', message: 'We could not send your support request. Please try again shortly.' };
   }
 };

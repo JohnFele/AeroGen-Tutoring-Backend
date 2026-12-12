@@ -27,6 +27,7 @@ const paymentRequest = (body, fields) => uuid(body.requestId) && Object.keys(bod
 const paymentArgs = body => ({ _succeeds: true, _request: body.requestId }); // Legacy RPC argument; ignored by the server adapter.
 const displayTicketReference = ({ case_reference, category_reference, ...ticket }) => ({ ...ticket, reference: case_reference || category_reference || ticket.reference });
 export const billingOverview = route('my_account_billing', () => ({}));
+export const tutorEconomics = route('my_tutor_commission_economics', () => ({}));
 const statementDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number(value.slice(0,4)) > 0 && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
 export const earningsStatement = route('my_tutor_earnings_statement', (_body, _params, query) =>

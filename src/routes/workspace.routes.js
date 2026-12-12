@@ -1,5 +1,8 @@
 import {conversations,conversation,messageHistory,sendMessage,blockConversation,reportMessage,notificationSummary} from '../controllers/messaging.controller.js';
+import {tutorEconomics} from '../controllers/billingSupport.controller.js';
+import {myPacks,packRules,savePackRule,quotePack,confirmPack,refundPack,applyPack} from '../controllers/lessonPacks.controller.js';
 import { Router } from 'express';
+import {accessReconciled} from '../controllers/operations.controller.js';
 import { myEntitlements,checkEntitlement } from '../controllers/entitlements.controller.js';
 import { startFeatureTrial } from '../controllers/trial.controller.js';
 import { requireFeature } from '../middleware/entitlements.middleware.js';
@@ -22,6 +25,7 @@ import { guardianControllers } from '../controllers/learnerConsent.controller.js
 import { bookingActionFailure } from '../controllers/staffActions.controller.js';
 import {myFeaturedStatus,saveFeaturedRequest} from '../controllers/featured.controller.js';
 router.use(authorize);
+router.post('/access-reconciliation',accessReconciled);
 router.use(messagingAccountLimiter);
 router.get('/guardian-authorisation',guardianControllers.mine);
 router.post('/guardian-authorisation',supportLimiter,guardianControllers.request);
@@ -43,6 +47,15 @@ router.get('/tutors/availability',tutorsAtTime);
 // Own subscription control remains accessible if tutor approval is withdrawn.
 // SQL still requires complete approval for purchases/upgrades/recovery.
 router.get('/billing',billingOverview);
+router.get('/lesson-packs',myPacks);
+router.get('/lesson-packs/rules',packRules);
+router.put('/lesson-packs/rules',billingLimiter,savePackRule);
+router.post('/lesson-packs/quote',billingLimiter,quotePack);
+router.post('/lesson-packs/confirm',billingLimiter,confirmPack);
+router.post('/lesson-packs/:id/refund',billingLimiter,refundPack);
+router.get('/billing/statement',billingLimiter,earningsStatement);
+router.get('/billing/economics',billingLimiter,tutorEconomics);
+router.get('/billing/payouts',myPayouts);
 router.post('/billing/subscription',billingLimiter,changePlan);
 router.post('/billing/subscription/quote',billingLimiter,subscriptionQuote);
 router.get('/billing/subscription/quotes/:id',readSubscriptionQuote);
@@ -83,12 +96,11 @@ router.get('/learning/plans/:plan/history',learningHistory);
 router.post('/learning/actions',learningAction);
 router.post('/learning/tutorial',markLearningTutorialSeen);
 router.get('/learning/tutorial',learningTutorial);
-router.get('/billing/statement',billingLimiter,earningsStatement);
-router.get('/billing/payouts',myPayouts);
 router.post('/billing/payouts',billingLimiter,tutorPayout);
 router.post('/billing/payouts/:id/refresh',payoutStatusLimiter,refreshPayout);
 router.post('/bookings/:id/quote',billingLimiter,lessonQuote);
 router.post('/bookings/:id/checkout',billingLimiter,checkoutLesson);
+router.post('/bookings/:id/pack',billingLimiter,applyPack);
 router.post('/bookings/:id/outcome',lessonOutcome);
 router.post('/bookings/:id/rating',supportLimiter,lessonRating);
 router.get('/booking-hours',bookingHours);

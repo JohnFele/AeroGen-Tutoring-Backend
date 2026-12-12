@@ -90,7 +90,7 @@ export const createSubmitApplication = ({notifyAdmins=notifyApplicationAdmins}={
   } finally {
     if (!stored && uploaded.length) {
       const { error } = await req.supabase.storage.from(bucket).remove(uploaded);
-      if (error) console.error('Could not clean up unattached application uploads:', error.message);
+      if (error) console.error('Unattached application upload cleanup is pending.');
     }
   }
 };
